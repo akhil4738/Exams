@@ -4,263 +4,342 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Megha | Faculty Dashboard</title>
+<title>MEGHA | Faculty Dashboard</title>
 
 <style>
 :root {
-  --primary: #4f46e5;
-  --dark: #111827;
-  --muted: #6b7280;
-  --bg: #f4f6fb;
-  --border: #e5e7eb;
-  --green: #15803d;
-  --red: #dc2626;
+    --primary: #4f46e5;
+    --dark: #111827;
+    --muted: #6b7280;
+    --bg: #f4f6fb;
+    --border: #e5e7eb;
+    --green: #15803d;
+    --red: #dc2626;
 }
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--dark);
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
 }
 
 header {
-  background: #111827;
-  color: white;
-  padding: 18px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
+    background: #111827;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
-header h2 { margin: 0; font-size: 21px; }
-header small { color: #cbd5e1; }
+header h2 {
+    margin: 0;
+    font-size: 21px;
+}
+
+header small {
+    color: #cbd5e1;
+}
 
 .container {
-  width: 94%;
-  max-width: 1450px;
-  margin: 25px auto;
+    width: 94%;
+    max-width: 1450px;
+    margin: 25px auto;
 }
 
-.toolbar, .panel {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px;
-  margin-bottom: 18px;
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 7px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
 }
 
-.toolbar {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  align-items: center;
+button:hover {
+    opacity: .9;
+}
+
+button.secondary {
+    background: #475569;
+}
+
+button.green {
+    background: var(--green);
+}
+
+button.red {
+    background: var(--red);
 }
 
 input, select, textarea {
-  padding: 11px;
-  border: 1px solid #d1d5db;
-  border-radius: 7px;
-  font-size: 14px;
-  width: 100%;
+    padding: 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 14px;
+    width: 100%;
 }
 
-.toolbar input { flex: 1; min-width: 200px; }
-.toolbar select { width: auto; min-width: 150px; }
-
-button {
-  padding: 10px 15px;
-  border: 0;
-  border-radius: 7px;
-  background: var(--primary);
-  color: white;
-  cursor: pointer;
-  font-weight: 600;
+input:focus, textarea:focus, select:focus {
+    outline: 2px solid #c7d2fe;
+    border-color: var(--primary);
 }
 
-button:hover { opacity: .9; }
-button.secondary { background: #475569; }
-button.green { background: var(--green); }
-button.red { background: var(--red); }
+.login {
+    max-width: 420px;
+    margin: 70px auto;
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px #00000010;
+}
+
+.login h2 {
+    margin-top: 0;
+}
+
+.login input {
+    margin: 10px 0;
+}
 
 .stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin-bottom: 18px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 18px;
 }
 
 .stat {
-  background: white;
-  border: 1px solid var(--border);
-  padding: 20px;
-  border-radius: 12px;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 12px;
 }
 
-.stat small { color: var(--muted); }
-.stat h2 { margin: 9px 0 0; font-size: 27px; }
+.stat small {
+    color: var(--muted);
+}
 
-.table-wrap { overflow-x: auto; }
+.stat h2 {
+    margin: 9px 0 0;
+    font-size: 27px;
+}
+
+.toolbar, .panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 18px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.toolbar input[type="search"] {
+    flex: 1;
+    min-width: 200px;
+}
+
+.toolbar input[type="date"],
+.toolbar select {
+    width: auto;
+    min-width: 150px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
 
 table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 750px;
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
 }
 
 th, td {
-  padding: 13px;
-  text-align: left;
-  border-bottom: 1px solid var(--border);
-  font-size: 14px;
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
 }
 
 th {
-  background: #f8fafc;
-  color: #475569;
+    background: #f8fafc;
+    color: #475569;
 }
 
 .status {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 20px;
-  font-size: 12px;
-  background: #fef3c7;
-  color: #92400e;
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: #fef3c7;
+    color: #92400e;
 }
 
 .status.evaluated {
-  background: #dcfce7;
-  color: #166534;
+    background: #dcfce7;
+    color: #166534;
 }
 
 .status.received {
-  background: #dbeafe;
-  color: #1e40af;
-}
-
-#message {
-  padding: 12px;
-  margin-bottom: 15px;
-  border-radius: 8px;
-  display: none;
-}
-
-#message.error { display: block; background: #fee2e2; color: #991b1b; }
-#message.success { display: block; background: #dcfce7; color: #166534; }
-
-.login {
-  max-width: 420px;
-  margin: 70px auto;
-  background: white;
-  padding: 28px;
-  border-radius: 14px;
-  box-shadow: 0 5px 25px #00000010;
-}
-
-.login h2 { margin-top: 0; }
-.login input { margin: 10px 0; }
-
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #0009;
-  z-index: 10;
-  overflow-y: auto;
-  padding: 25px 10px;
-}
-
-.modal-content {
-  background: white;
-  width: 95%;
-  max-width: 950px;
-  margin: auto;
-  border-radius: 12px;
-  padding: 24px;
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  align-items: center;
-}
-
-.question-card {
-  border: 1px solid var(--border);
-  padding: 16px;
-  border-radius: 9px;
-  margin: 15px 0;
-}
-
-pre {
-  background: #111827;
-  color: #e5e7eb;
-  padding: 16px;
-  overflow-x: auto;
-  border-radius: 8px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-}
-
-label {
-  display: block;
-  font-weight: 600;
-  font-size: 13px;
-  margin-bottom: 7px;
-}
-
-.field { margin: 12px 0; }
-
-.actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 15px;
+    background: #dbeafe;
+    color: #1e40af;
 }
 
 .empty {
-  text-align: center;
-  padding: 35px;
-  color: var(--muted);
+    text-align: center;
+    padding: 35px;
+    color: var(--muted);
+}
+
+#message {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    display: none;
+}
+
+#message.error {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+#message.success {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 10;
+    overflow-y: auto;
+    padding: 25px 10px;
+}
+
+.modal-content {
+    background: white;
+    width: 95%;
+    max-width: 950px;
+    margin: auto;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+}
+
+.question-card {
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 9px;
+    margin: 15px 0;
+}
+
+pre {
+    background: #111827;
+    color: #e5e7eb;
+    padding: 16px;
+    overflow-x: auto;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.field {
+    margin: 12px 0;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 15px;
 }
 
 @media(max-width: 750px) {
-  .stats { grid-template-columns: 1fr 1fr; }
-  .form-grid { grid-template-columns: 1fr; }
-  header { align-items: flex-start; }
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        align-items: flex-start;
+    }
 }
 
 @media print {
-  body { background: white; }
-  header, .container, .modal-header button,
-  .evaluation, .actions, #loginScreen { display: none !important; }
-  .modal {
-    display: block !important;
-    position: static;
-    background: white;
-    padding: 0;
-  }
-  .modal-content {
-    width: 100%;
-    max-width: none;
-    box-shadow: none;
-    padding: 0;
-  }
-  pre { color: black; background: #f1f1f1; }
+    body {
+        background: white;
+    }
+
+    header,
+    .container,
+    .modal-header button,
+    .evaluation,
+    .no-print,
+    #loginScreen {
+        display: none !important;
+    }
+
+    .modal {
+        display: block !important;
+        position: static;
+        background: white;
+        padding: 0;
+    }
+
+    .modal-content {
+        width: 100%;
+        max-width: none;
+        box-shadow: none;
+        padding: 0;
+    }
+
+    pre {
+        color: black;
+        background: #f1f1f1;
+    }
 }
 </style>
 </head>
@@ -268,530 +347,872 @@ label {
 <body>
 
 <header>
-  <div>
-    <h2>MEGHA | Faculty Dashboard</h2>
-    <small>Java Coding Examination Management</small>
-  </div>
-  <div>
-    <button class="secondary" onclick="loadSubmissions()">Refresh</button>
-    <button class="red" onclick="logout()">Logout</button>
-  </div>
+    <div>
+        <h2>MEGHA | Faculty Dashboard</h2>
+        <small>Java Coding Examination Management</small>
+    </div>
+
+    <div class="no-print">
+        <button class="secondary" onclick="loadSubmissions()">
+            Refresh
+        </button>
+
+        <button class="red" onclick="logout()">
+            Logout
+        </button>
+    </div>
 </header>
 
+<!-- FACULTY LOGIN -->
+
 <section class="login" id="loginScreen">
-  <h2>Faculty Login</h2>
-  <p>Enter your faculty access password.</p>
-  <input type="password" id="adminPassword"
-         placeholder="Faculty password"
-         autocomplete="current-password">
-  <button style="width:100%" onclick="login()">Access Dashboard</button>
-  <p id="loginError" style="color:#dc2626"></p>
+
+    <h2>Faculty Login</h2>
+
+    <p>Enter your faculty access password.</p>
+
+    <input
+        type="password"
+        id="adminPassword"
+        placeholder="Faculty password"
+        autocomplete="current-password"
+    >
+
+    <button style="width:100%" onclick="login()">
+        Access Dashboard
+    </button>
+
+    <p id="loginError" style="color:#dc2626"></p>
+
 </section>
+
+<!-- DASHBOARD -->
 
 <main class="container" id="dashboard" style="display:none">
 
-  <div id="message"></div>
+    <div id="message"></div>
 
-  <section class="stats">
-    <div class="stat">
-      <small>Total Submissions</small>
-      <h2 id="totalCount">0</h2>
-    </div>
-    <div class="stat">
-      <small>Evaluated</small>
-      <h2 id="evaluatedCount">0</h2>
-    </div>
-    <div class="stat">
-      <small>Pending Evaluation</small>
-      <h2 id="pendingCount">0</h2>
-    </div>
-    <div class="stat">
-      <small>Average Marks</small>
-      <h2 id="averageMarks">—</h2>
-    </div>
-  </section>
+    <!-- STATISTICS -->
 
-  <section class="toolbar">
-    <input type="search" id="search"
-           placeholder="Search name or roll number..."
-           oninput="renderTable()">
+    <section class="stats">
 
-    <input type="date" id="dateFilter"
-           onchange="renderTable()">
+        <div class="stat">
+            <small>Total Submissions</small>
+            <h2 id="totalCount">0</h2>
+        </div>
 
-    <select id="statusFilter" onchange="renderTable()">
-      <option value="all">All statuses</option>
-      <option value="pending">Pending</option>
-      <option value="evaluated">Evaluated</option>
-    </select>
+        <div class="stat">
+            <small>Evaluated</small>
+            <h2 id="evaluatedCount">0</h2>
+        </div>
 
-    <button onclick="clearFilters()" class="secondary">Clear</button>
-  </section>
+        <div class="stat">
+            <small>Pending Evaluation</small>
+            <h2 id="pendingCount">0</h2>
+        </div>
 
-  <section class="panel">
-    <h3>Student Submissions</h3>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Student</th>
-            <th>Roll Number</th>
-            <th>Submitted At</th>
-            <th>Questions</th>
-            <th>Marks</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="submissionTable">
-          <tr><td colspan="7" class="empty">No submissions loaded.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+        <div class="stat">
+            <small>Average Marks</small>
+            <h2 id="averageMarks">—</h2>
+        </div>
+
+    </section>
+
+    <!-- FILTERS -->
+
+    <section class="toolbar">
+
+        <input
+            type="search"
+            id="search"
+            placeholder="Search student name or roll number..."
+            oninput="renderTable()"
+        >
+
+        <input
+            type="date"
+            id="dateFilter"
+            onchange="renderTable()"
+        >
+
+        <select id="statusFilter" onchange="renderTable()">
+            <option value="all">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="evaluated">Evaluated</option>
+        </select>
+
+        <button class="secondary" onclick="clearFilters()">
+            Clear
+        </button>
+
+    </section>
+
+    <!-- STUDENT TABLE -->
+
+    <section class="panel">
+
+        <h3>Student Submissions</h3>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Roll Number</th>
+                        <th>Submitted At</th>
+                        <th>Questions</th>
+                        <th>Marks</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="submissionTable">
+                    <tr>
+                        <td colspan="7" class="empty">
+                            No submissions loaded.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
 
 </main>
 
+<!-- STUDENT DETAILS MODAL -->
+
 <div class="modal" id="detailModal">
-  <div class="modal-content">
-    <div class="modal-header">
-      <div>
-        <h2 id="detailName">Student Details</h2>
-        <p id="detailMeta"></p>
-      </div>
-      <button class="red" onclick="closeModal()">Close</button>
+
+    <div class="modal-content">
+
+        <div class="modal-header no-print">
+
+            <div>
+                <h2 id="detailName">Student Details</h2>
+                <p id="detailMeta"></p>
+            </div>
+
+            <button class="red" onclick="closeModal()">
+                Close
+            </button>
+
+        </div>
+
+        <div id="answerContainer"></div>
+
+        <!-- FACULTY EVALUATION -->
+
+        <section class="panel evaluation no-print">
+
+            <h3>Faculty Evaluation</h3>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Total Marks Obtained</label>
+
+                    <input
+                        type="number"
+                        id="marks"
+                        min="0"
+                        step="0.5"
+                        placeholder="Enter marks"
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Maximum Marks</label>
+
+                    <input
+                        type="number"
+                        id="maxMarks"
+                        min="1"
+                        step="0.5"
+                        value="100"
+                    >
+                </div>
+
+            </div>
+
+            <div class="field">
+
+                <label>Faculty Feedback</label>
+
+                <textarea
+                    id="feedback"
+                    rows="4"
+                    placeholder="Enter feedback for the student"
+                ></textarea>
+
+            </div>
+
+            <div class="actions">
+
+                <button class="green" onclick="saveEvaluation()">
+                    Save Evaluation
+                </button>
+
+                <button class="secondary" onclick="printReport()">
+                    Generate Student Report
+                </button>
+
+            </div>
+
+        </section>
+
+        <div id="reportArea"></div>
+
     </div>
 
-    <div id="answerContainer"></div>
-
-    <section class="panel evaluation">
-      <h3>Faculty Evaluation</h3>
-
-      <div class="form-grid">
-        <div class="field">
-          <label>Total Marks Obtained</label>
-          <input type="number" id="marks"
-                 min="0" step="0.5" placeholder="Enter marks">
-        </div>
-
-        <div class="field">
-          <label>Maximum Marks</label>
-          <input type="number" id="maxMarks"
-                 min="1" step="0.5" value="100">
-        </div>
-      </div>
-
-      <div class="field">
-        <label>Faculty Feedback</label>
-        <textarea id="feedback" rows="4"
-                  placeholder="Enter feedback for the student"></textarea>
-      </div>
-
-      <div class="actions">
-        <button class="green" onclick="saveEvaluation()">Save Evaluation</button>
-        <button class="secondary" onclick="printReport()">Generate / Print Report</button>
-      </div>
-    </section>
-
-    <div id="reportArea"></div>
-  </div>
 </div>
 
 <script>
-// --------------------------------------------------
-// CONFIGURATION
-// --------------------------------------------------
 
-const API_URL = "https://megha-exam-api.theceoakhil.workers.dev";
+// ==================================================
+// CONFIGURATION
+// ==================================================
+
+const API_URL =
+    "https://megha-exam-api.theceoakhil.workers.dev";
+
+// Faculty password
+const ADMIN_PASSWORD = "Akhil@4738";
 
 let adminPassword = "";
 let submissions = [];
 let selectedSubmission = null;
 
-// --------------------------------------------------
-// LOGIN
-// --------------------------------------------------
 
-async function login() {
-  const password = document.getElementById("adminPassword").value.trim();
+// ==================================================
+// FACULTY LOGIN
+// ==================================================
 
-  if (!password) {
-    document.getElementById("loginError").textContent =
-      "Enter your faculty password.";
-    return;
-  }
+function login() {
 
-  adminPassword = password;
+    const enteredPassword =
+        document.getElementById("adminPassword").value;
 
-  try {
-    await loadSubmissions();
+    if (enteredPassword === ADMIN_PASSWORD) {
 
-    document.getElementById("loginScreen").style.display = "none";
-    document.getElementById("dashboard").style.display = "block";
+        adminPassword = enteredPassword;
 
-  } catch (error) {
-    adminPassword = "";
-    document.getElementById("loginError").textContent = error.message;
-  }
+        document.getElementById("loginError").textContent = "";
+
+        document.getElementById("loginScreen").style.display = "none";
+
+        document.getElementById("dashboard").style.display = "block";
+
+        loadSubmissions().catch(error => {
+            showMessage(error.message, "error");
+        });
+
+    } else {
+
+        document.getElementById("loginError").textContent =
+            "Incorrect password! Please try again.";
+
+    }
 }
+
+
+// ==================================================
+// LOGOUT
+// ==================================================
 
 function logout() {
-  adminPassword = "";
-  submissions = [];
-  selectedSubmission = null;
 
-  document.getElementById("dashboard").style.display = "none";
-  document.getElementById("loginScreen").style.display = "block";
-  document.getElementById("adminPassword").value = "";
-  document.getElementById("loginError").textContent = "";
+    adminPassword = "";
+    submissions = [];
+    selectedSubmission = null;
+
+    document.getElementById("dashboard").style.display = "none";
+
+    document.getElementById("loginScreen").style.display = "block";
+
+    document.getElementById("adminPassword").value = "";
+
+    document.getElementById("loginError").textContent = "";
+
 }
 
-// --------------------------------------------------
+
+// ==================================================
 // API REQUEST
-// --------------------------------------------------
+// ==================================================
 
 async function apiRequest(path, options = {}) {
-  const response = await fetch(API_URL + path, {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      "X-Admin-Password": adminPassword,
-      ...(options.headers || {})
-    }
-  });
 
-  const data = await response.json();
+    const response = await fetch(API_URL + path, {
 
-  if (!response.ok || !data.success) {
-    throw new Error(data.message || "Server request failed.");
-  }
+        ...options,
 
-  return data;
-}
+        headers: {
 
-// --------------------------------------------------
-// LOAD SUBMISSIONS
-// --------------------------------------------------
+            "Content-Type": "application/json",
 
-async function loadSubmissions() {
-  showMessage("Loading submissions...", "success");
+            "X-Admin-Password": adminPassword,
 
-  try {
-    const data = await apiRequest("/admin/submissions");
+            ...(options.headers || {})
 
-    submissions = Array.isArray(data.submissions)
-      ? data.submissions
-      : [];
+        }
 
-    updateStatistics();
-    renderTable();
-
-    showMessage("Submissions loaded successfully.", "success");
-
-  } catch (error) {
-    showMessage(error.message, "error");
-    throw error;
-  }
-}
-
-// --------------------------------------------------
-// STATISTICS
-// --------------------------------------------------
-
-function updateStatistics() {
-  const total = submissions.length;
-
-  const evaluated = submissions.filter(
-    s => s.evaluation && s.evaluation.status === "EVALUATED"
-  );
-
-  const pending = total - evaluated.length;
-
-  const average = evaluated.length
-    ? evaluated.reduce((sum, s) =>
-        sum + Number(s.evaluation.marks || 0), 0) / evaluated.length
-    : null;
-
-  document.getElementById("totalCount").textContent = total;
-  document.getElementById("evaluatedCount").textContent = evaluated.length;
-  document.getElementById("pendingCount").textContent = pending;
-
-  document.getElementById("averageMarks").textContent =
-    average === null ? "—" : average.toFixed(1);
-}
-
-// --------------------------------------------------
-// TABLE
-// --------------------------------------------------
-
-function renderTable() {
-  const query = document.getElementById("search").value.toLowerCase();
-  const date = document.getElementById("dateFilter").value;
-  const status = document.getElementById("statusFilter").value;
-
-  const filtered = submissions.filter(s => {
-    const name = String(s.studentName || "").toLowerCase();
-    const id = String(s.studentId || "").toLowerCase();
-
-    const submissionDate = String(
-      s.submittedAt || s.serverReceivedAt || ""
-    ).slice(0, 10);
-
-    const evaluated =
-      s.evaluation && s.evaluation.status === "EVALUATED";
-
-    return (
-      (name.includes(query) || id.includes(query)) &&
-      (!date || submissionDate === date) &&
-      (status === "all" ||
-       (status === "evaluated" && evaluated) ||
-       (status === "pending" && !evaluated))
-    );
-  });
-
-  const tbody = document.getElementById("submissionTable");
-
-  if (!filtered.length) {
-    tbody.innerHTML =
-      '<tr><td colspan="7" class="empty">No matching submissions found.</td></tr>';
-    return;
-  }
-
-  tbody.innerHTML = filtered.map((s, index) => {
-    const evaluated =
-      s.evaluation && s.evaluation.status === "EVALUATED";
-
-    const marks = evaluated
-      ? `${escapeHTML(s.evaluation.marks)} / ${escapeHTML(s.evaluation.maxMarks)}`
-      : "Not evaluated";
-
-    const submitted = s.serverReceivedAt || s.submittedAt || "";
-
-    return `
-      <tr>
-        <td>${escapeHTML(s.studentName)}</td>
-        <td>${escapeHTML(s.studentId)}</td>
-        <td>${escapeHTML(formatDate(submitted))}</td>
-        <td>${Array.isArray(s.answers) ? s.answers.length : 0}</td>
-        <td>${marks}</td>
-        <td>
-          <span class="status ${evaluated ? "evaluated" : "received"}">
-            ${evaluated ? "Evaluated" : "Pending"}
-          </span>
-        </td>
-        <td>
-          <button onclick="openSubmission('${escapeJS(s.submissionId || s.filePath)}')">
-            Review
-          </button>
-        </td>
-      </tr>
-    `;
-  }).join("");
-}
-
-// --------------------------------------------------
-// VIEW SUBMISSION
-// --------------------------------------------------
-
-function openSubmission(identifier) {
-  selectedSubmission = submissions.find(s =>
-    String(s.submissionId || s.filePath) === identifier
-  );
-
-  if (!selectedSubmission) {
-    showMessage("Submission not found.", "error");
-    return;
-  }
-
-  const s = selectedSubmission;
-
-  document.getElementById("detailName").textContent =
-    s.studentName || "Student";
-
-  document.getElementById("detailMeta").textContent =
-    "Roll Number: " + (s.studentId || "N/A") +
-    " | Submitted: " +
-    formatDate(s.serverReceivedAt || s.submittedAt);
-
-  const answers = Array.isArray(s.answers) ? s.answers : [];
-
-  document.getElementById("answerContainer").innerHTML =
-    answers.length
-      ? answers.map((a, i) => `
-        <div class="question-card">
-          <h3>Question ${i + 1}: ${escapeHTML(a.title || a.questionId || "Untitled")}</h3>
-          <p><b>Question ID:</b> ${escapeHTML(a.questionId || "N/A")}</p>
-          <h4>Submitted Java Code</h4>
-          <pre>${escapeHTML(a.sourceCode || "No code submitted.")}</pre>
-        </div>
-      `).join("")
-      : '<p class="empty">No answers available.</p>';
-
-  const evaluation = s.evaluation || {};
-
-  document.getElementById("marks").value =
-    evaluation.marks ?? "";
-
-  document.getElementById("maxMarks").value =
-    evaluation.maxMarks ?? 100;
-
-  document.getElementById("feedback").value =
-    evaluation.feedback || "";
-
-  document.getElementById("detailModal").style.display = "block";
-}
-
-function closeModal() {
-  document.getElementById("detailModal").style.display = "none";
-}
-
-// --------------------------------------------------
-// SAVE FACULTY EVALUATION
-// --------------------------------------------------
-
-async function saveEvaluation() {
-  if (!selectedSubmission) return;
-
-  const marks = Number(document.getElementById("marks").value);
-  const maxMarks = Number(document.getElementById("maxMarks").value);
-  const feedback = document.getElementById("feedback").value.trim();
-
-  if (
-    !Number.isFinite(marks) ||
-    !Number.isFinite(maxMarks) ||
-    maxMarks <= 0 ||
-    marks < 0 ||
-    marks > maxMarks
-  ) {
-    alert("Enter valid marks. Marks cannot exceed maximum marks.");
-    return;
-  }
-
-  const payload = {
-    submissionId: selectedSubmission.submissionId,
-    filePath: selectedSubmission.filePath,
-    studentId: selectedSubmission.studentId,
-    marks,
-    maxMarks,
-    feedback,
-    status: "EVALUATED"
-  };
-
-  try {
-    await apiRequest("/admin/evaluate", {
-      method: "POST",
-      body: JSON.stringify(payload)
     });
 
-    selectedSubmission.evaluation = {
-      marks,
-      maxMarks,
-      feedback,
-      status: "EVALUATED"
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+
+        throw new Error(
+            data.message || "Server request failed."
+        );
+
+    }
+
+    return data;
+
+}
+
+
+// ==================================================
+// LOAD STUDENT SUBMISSIONS
+// ==================================================
+
+async function loadSubmissions() {
+
+    showMessage("Loading student submissions...", "success");
+
+    try {
+
+        const data = await apiRequest("/admin/submissions");
+
+        submissions = Array.isArray(data.submissions)
+            ? data.submissions
+            : [];
+
+        updateStatistics();
+
+        renderTable();
+
+        showMessage(
+            "Student submissions loaded successfully.",
+            "success"
+        );
+
+    } catch (error) {
+
+        showMessage(error.message, "error");
+
+        throw error;
+
+    }
+
+}
+
+
+// ==================================================
+// STATISTICS
+// ==================================================
+
+function updateStatistics() {
+
+    const total = submissions.length;
+
+    const evaluated = submissions.filter(s =>
+        s.evaluation &&
+        s.evaluation.status === "EVALUATED"
+    );
+
+    const pending = total - evaluated.length;
+
+    const average = evaluated.length
+        ? evaluated.reduce((sum, s) =>
+            sum + Number(s.evaluation.marks || 0), 0
+        ) / evaluated.length
+        : null;
+
+    document.getElementById("totalCount").textContent =
+        total;
+
+    document.getElementById("evaluatedCount").textContent =
+        evaluated.length;
+
+    document.getElementById("pendingCount").textContent =
+        pending;
+
+    document.getElementById("averageMarks").textContent =
+        average === null ? "—" : average.toFixed(1);
+
+}
+
+
+// ==================================================
+// DISPLAY SUBMISSIONS
+// ==================================================
+
+function renderTable() {
+
+    const query =
+        document.getElementById("search").value.toLowerCase();
+
+    const date =
+        document.getElementById("dateFilter").value;
+
+    const status =
+        document.getElementById("statusFilter").value;
+
+    const filtered = submissions.filter(s => {
+
+        const name =
+            String(s.studentName || "").toLowerCase();
+
+        const id =
+            String(s.studentId || "").toLowerCase();
+
+        const submissionDate = String(
+            s.submittedAt || s.serverReceivedAt || ""
+        ).slice(0, 10);
+
+        const evaluated =
+            s.evaluation &&
+            s.evaluation.status === "EVALUATED";
+
+        return (
+
+            (name.includes(query) || id.includes(query)) &&
+
+            (!date || submissionDate === date) &&
+
+            (
+                status === "all" ||
+                (status === "evaluated" && evaluated) ||
+                (status === "pending" && !evaluated)
+            )
+
+        );
+
+    });
+
+    const tbody =
+        document.getElementById("submissionTable");
+
+    if (!filtered.length) {
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty">
+                    No matching submissions found.
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    tbody.innerHTML = filtered.map(s => {
+
+        const evaluated =
+            s.evaluation &&
+            s.evaluation.status === "EVALUATED";
+
+        const marks = evaluated
+            ? `${escapeHTML(s.evaluation.marks)} / ${escapeHTML(s.evaluation.maxMarks)}`
+            : "Not evaluated";
+
+        const submitted =
+            s.serverReceivedAt || s.submittedAt || "";
+
+        return `
+            <tr>
+
+                <td>${escapeHTML(s.studentName)}</td>
+
+                <td>${escapeHTML(s.studentId)}</td>
+
+                <td>${escapeHTML(formatDate(submitted))}</td>
+
+                <td>
+                    ${Array.isArray(s.answers) ? s.answers.length : 0}
+                </td>
+
+                <td>${marks}</td>
+
+                <td>
+                    <span class="status ${
+                        evaluated ? "evaluated" : "received"
+                    }">
+                        ${evaluated ? "Evaluated" : "Pending"}
+                    </span>
+                </td>
+
+                <td>
+                    <button
+                        onclick="openSubmissionByIndex(${submissions.indexOf(s)})">
+                        Review
+                    </button>
+                </td>
+
+            </tr>
+        `;
+
+    }).join("");
+
+}
+
+
+// ==================================================
+// OPEN STUDENT SUBMISSION
+// ==================================================
+
+function openSubmissionByIndex(index) {
+
+    selectedSubmission = submissions[index];
+
+    if (!selectedSubmission) {
+
+        showMessage("Submission not found.", "error");
+
+        return;
+
+    }
+
+    const s = selectedSubmission;
+
+    document.getElementById("detailName").textContent =
+        s.studentName || "Student";
+
+    document.getElementById("detailMeta").textContent =
+        "Roll Number: " + (s.studentId || "N/A") +
+        " | Submitted: " +
+        formatDate(s.serverReceivedAt || s.submittedAt);
+
+    const answers = Array.isArray(s.answers)
+        ? s.answers
+        : [];
+
+    document.getElementById("answerContainer").innerHTML =
+
+        answers.length
+
+        ? answers.map((a, i) => `
+
+            <div class="question-card">
+
+                <h3>
+                    Question ${i + 1}:
+                    ${escapeHTML(a.title || a.questionId || "Untitled")}
+                </h3>
+
+                <p>
+                    <b>Question ID:</b>
+                    ${escapeHTML(a.questionId || "N/A")}
+                </p>
+
+                <h4>Submitted Java Code</h4>
+
+                <pre>${escapeHTML(a.sourceCode || "No code submitted.")}</pre>
+
+            </div>
+
+        `).join("")
+
+        : '<p class="empty">No answers available.</p>';
+
+    const evaluation = s.evaluation || {};
+
+    document.getElementById("marks").value =
+        evaluation.marks ?? "";
+
+    document.getElementById("maxMarks").value =
+        evaluation.maxMarks ?? 100;
+
+    document.getElementById("feedback").value =
+        evaluation.feedback || "";
+
+    document.getElementById("detailModal").style.display =
+        "block";
+
+}
+
+
+function closeModal() {
+
+    document.getElementById("detailModal").style.display =
+        "none";
+
+}
+
+
+// ==================================================
+// SAVE FACULTY EVALUATION
+// ==================================================
+
+async function saveEvaluation() {
+
+    if (!selectedSubmission) return;
+
+    const marks =
+        Number(document.getElementById("marks").value);
+
+    const maxMarks =
+        Number(document.getElementById("maxMarks").value);
+
+    const feedback =
+        document.getElementById("feedback").value.trim();
+
+    if (
+        !Number.isFinite(marks) ||
+        !Number.isFinite(maxMarks) ||
+        maxMarks <= 0 ||
+        marks < 0 ||
+        marks > maxMarks
+    ) {
+
+        alert(
+            "Enter valid marks. Marks cannot exceed maximum marks."
+        );
+
+        return;
+
+    }
+
+    const payload = {
+
+        submissionId: selectedSubmission.submissionId,
+
+        filePath: selectedSubmission.filePath,
+
+        studentId: selectedSubmission.studentId,
+
+        marks: marks,
+
+        maxMarks: maxMarks,
+
+        feedback: feedback,
+
+        status: "EVALUATED"
+
     };
 
-    updateStatistics();
-    renderTable();
+    try {
 
-    showMessage("Evaluation saved successfully.", "success");
-    alert("Evaluation saved successfully.");
+        await apiRequest("/admin/evaluate", {
 
-  } catch (error) {
-    showMessage(error.message, "error");
-  }
+            method: "POST",
+
+            body: JSON.stringify(payload)
+
+        });
+
+        selectedSubmission.evaluation = {
+
+            marks: marks,
+
+            maxMarks: maxMarks,
+
+            feedback: feedback,
+
+            status: "EVALUATED"
+
+        };
+
+        updateStatistics();
+
+        renderTable();
+
+        showMessage(
+            "Faculty evaluation saved successfully.",
+            "success"
+        );
+
+        alert("Evaluation saved successfully.");
+
+    } catch (error) {
+
+        showMessage(error.message, "error");
+
+    }
+
 }
 
-// --------------------------------------------------
-// INDIVIDUAL STUDENT REPORT
-// --------------------------------------------------
+
+// ==================================================
+// GENERATE STUDENT REPORT
+// ==================================================
 
 function printReport() {
-  if (!selectedSubmission) return;
 
-  const s = selectedSubmission;
-  const e = s.evaluation || {};
+    if (!selectedSubmission) return;
 
-  const answers = Array.isArray(s.answers) ? s.answers : [];
+    const s = selectedSubmission;
 
-  document.getElementById("reportArea").innerHTML = `
-    <div style="padding:20px">
-      <h1 style="text-align:center">MEGHA GROUP OF INSTITUTIONS</h1>
-      <h2 style="text-align:center">Java Coding Examination Report</h2>
-      <hr>
+    const e = s.evaluation || {};
 
-      <p><b>Student Name:</b> ${escapeHTML(s.studentName)}</p>
-      <p><b>Roll Number:</b> ${escapeHTML(s.studentId)}</p>
-      <p><b>Submission Time:</b>
-        ${escapeHTML(formatDate(s.serverReceivedAt || s.submittedAt))}
-      </p>
+    const answers = Array.isArray(s.answers)
+        ? s.answers
+        : [];
 
-      <h2>Evaluation Result</h2>
-      <p><b>Marks:</b> ${escapeHTML(e.marks ?? "Pending")} /
-        ${escapeHTML(e.maxMarks ?? "—")}</p>
-      <p><b>Status:</b> ${escapeHTML(e.status || "PENDING")}</p>
-      <p><b>Faculty Feedback:</b> ${escapeHTML(e.feedback || "Not provided")}</p>
+    document.getElementById("reportArea").innerHTML = `
 
-      <h2>Submitted Answers</h2>
+        <div style="padding:20px">
 
-      ${answers.map((a, i) => `
-        <h3>Question ${i + 1}: ${escapeHTML(a.title || a.questionId || "")}</h3>
-        <pre>${escapeHTML(a.sourceCode || "No code submitted.")}</pre>
-      `).join("")}
+            <h1 style="text-align:center">
+                MEGHA GROUP OF INSTITUTIONS
+            </h1>
 
-      <hr>
-      <p>Faculty Signature: _____________________</p>
-      <p>Generated: ${escapeHTML(new Date().toLocaleString())}</p>
-    </div>
-  `;
+            <h2 style="text-align:center">
+                Java Coding Examination Report
+            </h2>
 
-  window.print();
+            <hr>
+
+            <p>
+                <b>Student Name:</b>
+                ${escapeHTML(s.studentName)}
+            </p>
+
+            <p>
+                <b>Roll Number:</b>
+                ${escapeHTML(s.studentId)}
+            </p>
+
+            <p>
+                <b>Submission Time:</b>
+                ${escapeHTML(formatDate(
+                    s.serverReceivedAt || s.submittedAt
+                ))}
+            </p>
+
+            <h2>Evaluation Result</h2>
+
+            <p>
+                <b>Marks:</b>
+                ${escapeHTML(e.marks ?? "Pending")}
+                /
+                ${escapeHTML(e.maxMarks ?? "—")}
+            </p>
+
+            <p>
+                <b>Status:</b>
+                ${escapeHTML(e.status || "PENDING")}
+            </p>
+
+            <p>
+                <b>Faculty Feedback:</b>
+                ${escapeHTML(e.feedback || "Not provided")}
+            </p>
+
+            <h2>Submitted Answers</h2>
+
+            ${answers.map((a, i) => `
+
+                <h3>
+                    Question ${i + 1}:
+                    ${escapeHTML(a.title || a.questionId || "")}
+                </h3>
+
+                <pre>${escapeHTML(a.sourceCode || "No code submitted.")}</pre>
+
+            `).join("")}
+
+            <hr>
+
+            <p>
+                Faculty Signature: _____________________
+            </p>
+
+            <p>
+                Generated: ${escapeHTML(new Date().toLocaleString())}
+            </p>
+
+        </div>
+
+    `;
+
+    window.print();
+
 }
 
-// --------------------------------------------------
-// UTILITIES
-// --------------------------------------------------
+
+// ==================================================
+// CLEAR FILTERS
+// ==================================================
 
 function clearFilters() {
-  document.getElementById("search").value = "";
-  document.getElementById("dateFilter").value = "";
-  document.getElementById("statusFilter").value = "all";
-  renderTable();
+
+    document.getElementById("search").value = "";
+
+    document.getElementById("dateFilter").value = "";
+
+    document.getElementById("statusFilter").value = "all";
+
+    renderTable();
+
 }
+
+
+// ==================================================
+// UTILITIES
+// ==================================================
 
 function formatDate(value) {
-  if (!value) return "N/A";
 
-  const date = new Date(value);
+    if (!value) return "N/A";
 
-  return Number.isNaN(date.getTime())
-    ? String(value)
-    : date.toLocaleString("en-IN");
+    const date = new Date(value);
+
+    return Number.isNaN(date.getTime())
+        ? String(value)
+        : date.toLocaleString("en-IN");
+
 }
+
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+
+    })[char]);
+
 }
 
-function escapeJS(value) {
-  return String(value ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-}
 
 function showMessage(message, type) {
-  const box = document.getElementById("message");
-  box.textContent = message;
-  box.className = type;
+
+    const box = document.getElementById("message");
+
+    box.textContent = message;
+
+    box.className = type;
+
 }
 
-// Close modal when clicking outside
-document.getElementById("detailModal").addEventListener("click", e => {
-  if (e.target.id === "detailModal") closeModal();
-});
+
+// Close modal by clicking outside
+
+document.getElementById("detailModal").addEventListener(
+    "click",
+    event => {
+
+        if (event.target.id === "detailModal") {
+            closeModal();
+        }
+
+    }
+);
+
 </script>
 
 </body>
