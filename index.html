@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Java Coding Examination</title>
+<title>Java Coding Examination | MEGHA</title>
 
 <style>
 :root {
@@ -164,7 +164,7 @@ input:focus, textarea:focus {
     font-size: 14px;
 }
 
-/* EXAM LAYOUT */
+/* EXAM */
 
 .exam-layout {
     display: grid;
@@ -330,6 +330,24 @@ textarea::placeholder {
     display: flex;
     justify-content: space-between;
     gap: 10px;
+    flex-wrap: wrap;
+}
+
+.status-message {
+    padding: 15px;
+    border-radius: 8px;
+    background: #dcfce7;
+    color: #166534;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.error-message {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 15px;
 }
 
 @media(max-width: 800px) {
@@ -344,13 +362,13 @@ textarea::placeholder {
     .question-grid {
         grid-template-columns: repeat(5, 1fr);
     }
-
-    .header {
-        padding: 14px;
-    }
 }
 
 @media(max-width: 500px) {
+    .header {
+        padding: 14px;
+    }
+
     .header h2 {
         font-size: 16px;
     }
@@ -390,6 +408,7 @@ textarea::placeholder {
         <div class="card start-card">
 
             <h1>Welcome to the Examination</h1>
+
             <p class="muted">
                 Read the instructions carefully before starting.
             </p>
@@ -397,35 +416,42 @@ textarea::placeholder {
             <form id="studentForm">
 
                 <label for="studentName">Student Name</label>
+
                 <input
                     type="text"
                     id="studentName"
                     placeholder="Enter your full name"
+                    maxlength="100"
                     required
                 >
 
                 <label for="studentId">Student ID / Roll Number</label>
+
                 <input
                     type="text"
                     id="studentId"
                     placeholder="Enter your roll number"
+                    maxlength="50"
                     required
                 >
 
                 <div class="instructions">
+
                     <strong>Examination Instructions</strong>
+
                     <ul>
                         <li>Duration: 60 minutes.</li>
                         <li>Total questions: 5.</li>
                         <li>Maximum marks: 50.</li>
                         <li>Each question carries 10 marks.</li>
-                        <li>Write your Java code in the provided editor.</li>
-                        <li>Use the question navigation to move between questions.</li>
-                        <li>Your code is saved in this browser while taking the exam.</li>
-                        <li>Tab switching and leaving the exam window are recorded.</li>
+                        <li>Write Java code in the provided editor.</li>
+                        <li>Use question navigation to move between questions.</li>
+                        <li>Your draft is saved in this browser.</li>
+                        <li>Tab/window changes are recorded.</li>
                         <li>Submit before the timer reaches zero.</li>
-                        <li>After submission, download and send your JSON result file.</li>
+                        <li>After submission, results are sent to the faculty repository.</li>
                     </ul>
+
                 </div>
 
                 <button type="submit" style="width:100%">
@@ -435,12 +461,13 @@ textarea::placeholder {
             </form>
 
             <p class="muted">
-                Note: Java code execution is not available in this static version.
+                Java code execution is not enabled in this version.
             </p>
 
         </div>
 
     </div>
+
 </section>
 
 
@@ -466,8 +493,6 @@ textarea::placeholder {
 
         <div class="exam-layout">
 
-            <!-- SIDEBAR -->
-
             <aside class="card sidebar">
 
                 <h3>Question Navigation</h3>
@@ -488,14 +513,18 @@ textarea::placeholder {
                 </div>
 
                 <div class="violation-box">
+
                     <strong>Exam Monitoring</strong>
+
                     <p>
                         Tab / window changes:
                         <strong id="violationCount">0</strong>
                     </p>
+
                     <p id="monitorMessage">
                         Monitoring active.
                     </p>
+
                 </div>
 
                 <button
@@ -508,6 +537,7 @@ textarea::placeholder {
 
                 <button
                     class="danger"
+                    id="submitButton"
                     onclick="confirmSubmit()"
                     style="width:100%;margin-top:10px"
                 >
@@ -517,13 +547,14 @@ textarea::placeholder {
             </aside>
 
 
-            <!-- QUESTION AREA -->
-
             <section class="card">
 
                 <div class="question-meta">
+
                     <span id="questionCounter">Question 1 of 5</span>
+
                     <span id="questionMarks">10 Marks</span>
+
                 </div>
 
                 <h2 class="question-title" id="questionTitle"></h2>
@@ -551,8 +582,8 @@ textarea::placeholder {
                     ></textarea>
 
                     <div class="editor-note">
-                        Use the main method and submit your complete Java source code.
-                        Your code is saved automatically in this browser.
+                        Write your complete Java source code.
+                        Your code is automatically saved in this browser.
                     </div>
 
                 </div>
@@ -594,37 +625,46 @@ textarea::placeholder {
 <section id="resultPage" class="hidden">
 
     <header class="header">
+
         <div>
             <h2>Examination Submitted</h2>
             <p>Java Coding Examination</p>
         </div>
+
     </header>
 
     <main class="container">
 
         <div class="card result-card">
 
-            <h1 class="result-success">Submission Successful!</h1>
+            <h1 class="result-success" id="resultHeading">
+                Submission Successful!
+            </h1>
 
-            <p>
-                Your examination response has been prepared.
-                Download your result JSON file and send it to your faculty.
+            <p id="resultDescription">
+                Your examination has been received.
             </p>
 
             <div id="resultSummary"></div>
 
-            <button
-                class="success"
-                onclick="downloadResult()"
-                style="width:100%;margin-top:20px"
-            >
-                Download Result JSON
-            </button>
+            <div id="resultStatus" class="status-message">
+                Your examination was saved successfully.
+            </div>
 
-            <p class="muted">
-                Keep the downloaded JSON file safe. It contains your submitted
-                answers and source code.
-            </p>
+            <div id="retryArea" class="hidden">
+
+                <div class="error-message" id="errorMessage"></div>
+
+                <button
+                    class="danger"
+                    id="retryButton"
+                    onclick="retrySubmission()"
+                    style="width:100%;margin-top:15px"
+                >
+                    Retry Submission
+                </button>
+
+            </div>
 
         </div>
 
@@ -636,17 +676,28 @@ textarea::placeholder {
 <script>
 
 /* =========================================
-   EXAM CONFIGURATION
+   CONFIGURATION
 ========================================= */
 
+const API_URL =
+    "https://megha-exam-api.theceoakhil.workers.dev";
+
 const EXAM_DURATION_MINUTES = 60;
+
 const TOTAL_MARKS = 50;
+
 const QUESTION_MARKS = 10;
+
+
+/* =========================================
+   QUESTIONS
+========================================= */
 
 const questions = [
 
     {
         id: "JAVA001",
+
         title: "Second Largest Distinct Element",
 
         description:
@@ -673,6 +724,7 @@ The second largest distinct element is 10.`
 
     {
         id: "JAVA002",
+
         title: "Matrix Diagonal Sum",
 
         description:
@@ -699,6 +751,7 @@ Combined Sum: 25`
 
     {
         id: "JAVA003",
+
         title: "First Non-Repeating Character",
 
         description:
@@ -718,12 +771,12 @@ Output:
 w
 
 Explanation:
-The character 's' repeats.
 The first non-repeating character is 'w'.`
     },
 
     {
         id: "JAVA004",
+
         title: "Rotate Array by K Positions",
 
         description:
@@ -751,6 +804,7 @@ The array is rotated two positions to the right.`
 
     {
         id: "JAVA005",
+
         title: "Balanced Parentheses",
 
         description:
@@ -762,7 +816,7 @@ Consider the following brackets:
 Requirements:
 1. Read an expression.
 2. Check whether opening and closing brackets match.
-3. Use a Stack or an equivalent data structure.
+3. Use a Stack or equivalent data structure.
 4. Display whether the expression is balanced.`,
 
         example:
@@ -792,16 +846,27 @@ let student = {
 };
 
 let currentQuestion = 0;
+
 let answers = {};
+
 let violations = 0;
 
-let remainingSeconds = EXAM_DURATION_MINUTES * 60;
+let remainingSeconds =
+    EXAM_DURATION_MINUTES * 60;
+
 let timerInterval = null;
+
 let examStarted = false;
+
 let examSubmitted = false;
+
+let submissionInProgress = false;
+
 let finalResult = null;
 
 let storageKey = "";
+
+let pendingPayload = null;
 
 
 /* =========================================
@@ -809,7 +874,9 @@ let storageKey = "";
 ========================================= */
 
 const startPage = document.getElementById("startPage");
+
 const examPage = document.getElementById("examPage");
+
 const resultPage = document.getElementById("resultPage");
 
 const codeEditor = document.getElementById("codeEditor");
@@ -825,6 +892,8 @@ document.getElementById("studentForm").addEventListener(
 
         event.preventDefault();
 
+        if (examStarted || examSubmitted) return;
+
         student.name = document
             .getElementById("studentName")
             .value.trim();
@@ -838,33 +907,47 @@ document.getElementById("studentForm").addEventListener(
             return;
         }
 
-        storageKey = "javaExam_" +
+        storageKey = "megha_java_exam_" +
             student.id.replace(/[^a-z0-9_-]/gi, "_");
 
         const existingDraft = localStorage.getItem(storageKey);
 
         if (existingDraft) {
 
-            const resume = confirm(
-                "A saved exam draft was found for this student ID. Resume it?"
-            );
+            let saved;
 
-            if (resume) {
+            try {
+                saved = JSON.parse(existingDraft);
+            } catch (error) {
+                saved = null;
+            }
 
-                try {
-                    const saved = JSON.parse(existingDraft);
+            if (saved && saved.submitted) {
 
-                    if (saved.submitted) {
-                        alert("This exam has already been submitted in this browser.");
-                        return;
-                    }
+                alert(
+                    "A submission already exists in this browser for this student ID. Please contact your faculty."
+                );
+
+                return;
+            }
+
+            if (saved && saved.answers) {
+
+                const resume = confirm(
+                    "A saved exam draft was found. Do you want to resume it?"
+                );
+
+                if (resume) {
 
                     answers = saved.answers || {};
+
                     currentQuestion = Math.min(
                         Math.max(Number(saved.currentQuestion) || 0, 0),
                         questions.length - 1
                     );
+
                     violations = Number(saved.violations) || 0;
+
                     remainingSeconds = Math.max(
                         0,
                         Math.min(
@@ -874,38 +957,50 @@ document.getElementById("studentForm").addEventListener(
                         )
                     );
 
-                } catch (error) {
-                    console.error("Could not restore draft:", error);
+                } else {
+
+                    localStorage.removeItem(storageKey);
+
                     answers = {};
+
+                    currentQuestion = 0;
+
+                    violations = 0;
+
+                    remainingSeconds =
+                        EXAM_DURATION_MINUTES * 60;
+
                 }
 
-            } else {
-                localStorage.removeItem(storageKey);
-                answers = {};
-                currentQuestion = 0;
-                violations = 0;
-                remainingSeconds = EXAM_DURATION_MINUTES * 60;
             }
+
         }
 
         if (remainingSeconds <= 0) {
-            alert("The saved exam time has expired. Start a fresh exam using a new student ID.");
+
+            alert("The saved exam time has expired.");
+
             return;
+
         }
 
         examStarted = true;
 
         startPage.classList.add("hidden");
+
         examPage.classList.remove("hidden");
 
         document.getElementById("studentDisplay").textContent =
             student.name + " | " + student.id;
 
         renderQuestion();
+
         renderNavigation();
+
         updateViolations();
 
         saveDraft();
+
         startTimer();
 
     }
@@ -913,7 +1008,7 @@ document.getElementById("studentForm").addEventListener(
 
 
 /* =========================================
-   QUESTION RENDERING
+   RENDER QUESTION
 ========================================= */
 
 function renderQuestion() {
@@ -948,11 +1043,12 @@ function renderQuestion() {
             : "Save & Next";
 
     renderNavigation();
+
 }
 
 
 /* =========================================
-   QUESTION NAVIGATION
+   NAVIGATION
 ========================================= */
 
 function renderNavigation() {
@@ -978,10 +1074,15 @@ function renderNavigation() {
         button.textContent = index + 1;
 
         button.onclick = function() {
+
             saveCurrentAnswer();
+
             currentQuestion = index;
+
             renderQuestion();
+
             saveDraft();
+
         };
 
         grid.appendChild(button);
@@ -989,20 +1090,25 @@ function renderNavigation() {
     });
 
     updateProgress();
+
 }
 
 
 function saveCurrentAnswer() {
+
+    if (!examStarted || examSubmitted) return;
 
     const question = questions[currentQuestion];
 
     answers[question.id] = codeEditor.value;
 
     updateProgress();
+
     saveDraft();
 
     document.getElementById("saveStatus").textContent =
-        "Draft saved locally at " + new Date().toLocaleTimeString();
+        "Draft saved locally at " +
+        new Date().toLocaleTimeString();
 
 }
 
@@ -1025,10 +1131,17 @@ function nextQuestion() {
     saveCurrentAnswer();
 
     if (currentQuestion < questions.length - 1) {
+
         currentQuestion++;
+
         renderQuestion();
+
     } else {
-        alert("Last question reached. You can review your answers or submit the examination.");
+
+        alert(
+            "You have reached the last question. Review your answers or submit the examination."
+        );
+
     }
 
 }
@@ -1044,7 +1157,8 @@ function updateProgress() {
         (answers[question.id] || "").trim().length > 0
     ).length;
 
-    const percentage = (answered / questions.length) * 100;
+    const percentage =
+        (answered / questions.length) * 100;
 
     document.getElementById("progressText").textContent =
         answered + " / " + questions.length;
@@ -1056,34 +1170,53 @@ function updateProgress() {
 
 
 /* =========================================
-   AUTO SAVE
+   EDITOR AUTO SAVE
 ========================================= */
 
 codeEditor.addEventListener("input", function() {
 
     saveCurrentAnswer();
+
     renderNavigation();
 
 });
 
+
+/* =========================================
+   SAVE DRAFT
+========================================= */
 
 function saveDraft() {
 
     if (!storageKey || examSubmitted) return;
 
     const draft = {
-        student,
-        answers,
-        currentQuestion,
-        violations,
-        remainingSeconds,
+
+        student: student,
+
+        answers: answers,
+
+        currentQuestion: currentQuestion,
+
+        violations: violations,
+
+        remainingSeconds: remainingSeconds,
+
         submitted: false
+
     };
 
     try {
-        localStorage.setItem(storageKey, JSON.stringify(draft));
+
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify(draft)
+        );
+
     } catch (error) {
-        console.warn("Browser storage is unavailable:", error);
+
+        console.warn("Draft could not be saved:", error);
+
     }
 
 }
@@ -1099,18 +1232,21 @@ function startTimer() {
 
     timerInterval = setInterval(function() {
 
-        if (examSubmitted) return;
+        if (examSubmitted || !examStarted) return;
 
         remainingSeconds--;
 
         updateTimerDisplay();
+
         saveDraft();
 
         if (remainingSeconds <= 0) {
 
             clearInterval(timerInterval);
 
-            alert("Your examination time has expired. Your answers will now be submitted.");
+            alert(
+                "Your examination time has expired. Submitting your answers."
+            );
 
             submitExam(true);
 
@@ -1124,6 +1260,7 @@ function startTimer() {
 function updateTimerDisplay() {
 
     const minutes = Math.floor(remainingSeconds / 60);
+
     const seconds = remainingSeconds % 60;
 
     const display =
@@ -1136,7 +1273,9 @@ function updateTimerDisplay() {
     timer.textContent = display;
 
     if (remainingSeconds <= 300) {
+
         timer.classList.add("warning");
+
     }
 
 }
@@ -1151,7 +1290,9 @@ document.addEventListener("visibilitychange", function() {
     if (!examStarted || examSubmitted) return;
 
     if (document.hidden) {
+
         recordViolation("Browser tab or window changed.");
+
     }
 
 });
@@ -1197,12 +1338,16 @@ async function enterFullscreen() {
     try {
 
         if (!document.fullscreenElement) {
+
             await document.documentElement.requestFullscreen();
+
         }
 
     } catch (error) {
 
-        alert("Full-screen mode is not supported or was blocked by the browser.");
+        alert(
+            "Full-screen mode is not supported or was blocked by the browser."
+        );
 
     }
 
@@ -1210,12 +1355,12 @@ async function enterFullscreen() {
 
 
 /* =========================================
-   SUBMISSION
+   CONFIRM SUBMISSION
 ========================================= */
 
 function confirmSubmit() {
 
-    if (examSubmitted) return;
+    if (examSubmitted || submissionInProgress) return;
 
     saveCurrentAnswer();
 
@@ -1224,32 +1369,29 @@ function confirmSubmit() {
     ).length;
 
     const confirmation = confirm(
+
         "Are you sure you want to submit your examination?\n\n" +
+
         "Attempted: " + attempted + " / " + questions.length +
+
         "\nUnattempted: " + (questions.length - attempted)
+
     );
 
     if (confirmation) {
+
         submitExam(false);
+
     }
 
 }
 
 
-function submitExam(automatic) {
+/* =========================================
+   PREPARE SUBMISSION
+========================================= */
 
-    if (examSubmitted) return;
-
-    saveCurrentAnswer();
-
-    examSubmitted = true;
-    examStarted = false;
-
-    clearInterval(timerInterval);
-
-    if (document.fullscreenElement) {
-        document.exitFullscreen().catch(() => {});
-    }
+function prepareSubmission(automatic) {
 
     const attemptedQuestions = questions.filter(question =>
         (answers[question.id] || "").trim().length > 0
@@ -1258,29 +1400,33 @@ function submitExam(automatic) {
     const answerList = questions.map(question => ({
 
         questionId: question.id,
+
         title: question.title,
 
         sourceCode: answers[question.id] || "",
 
-        // Java execution is not enabled in this static version.
-        // Faculty should evaluate the submitted source code.
         demoMarks: 0,
+
         maximumMarks: QUESTION_MARKS,
+
         testsPassed: 0,
+
         totalTests: 0
 
     }));
 
-    finalResult = {
+    return {
 
         schemaVersion: 1,
 
         studentName: student.name,
+
         studentId: student.id,
 
         submittedAt: new Date().toISOString(),
 
         totalMarks: 0,
+
         maximumMarks: TOTAL_MARKS,
 
         attemptedQuestions: attemptedQuestions,
@@ -1297,26 +1443,281 @@ function submitExam(automatic) {
 
     };
 
-    // Preserve submission state in this browser.
+}
+
+
+/* =========================================
+   SUBMIT EXAM TO GITHUB
+========================================= */
+
+async function submitExam(automatic) {
+
+    if (examSubmitted || submissionInProgress) return;
+
+    saveCurrentAnswer();
+
+    submissionInProgress = true;
+
+    const submitButton =
+        document.getElementById("submitButton");
+
+    submitButton.disabled = true;
+
+    submitButton.textContent = "Submitting...";
+
+    // Stop the exam timer while the submission is being processed.
+    clearInterval(timerInterval);
+
+    pendingPayload = prepareSubmission(automatic);
+
+    examStarted = false;
+
+    // Prevent further changes to answers during upload.
+    codeEditor.disabled = true;
+
+    document.getElementById("monitorMessage").textContent =
+        "Uploading examination to faculty repository...";
+
     try {
-        localStorage.setItem(
-            storageKey,
-            JSON.stringify({
-                submitted: true,
-                result: finalResult
-            })
-        );
+
+        const response = await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type": "application/json"
+
+            },
+
+            body: JSON.stringify(pendingPayload)
+
+        });
+
+        let result;
+
+        try {
+
+            result = await response.json();
+
+        } catch (error) {
+
+            throw new Error(
+                "The server returned an invalid response."
+            );
+
+        }
+
+        if (!response.ok || !result.success) {
+
+            throw new Error(
+                result.message || "GitHub submission failed."
+            );
+
+        }
+
+        // GitHub confirmed the upload.
+        examSubmitted = true;
+
+        examStarted = false;
+
+        submissionInProgress = false;
+
+        finalResult = {
+
+            ...pendingPayload,
+
+            submissionId: result.submissionId,
+
+            filePath: result.filePath,
+
+            serverReceivedAt: new Date().toISOString(),
+
+            submissionStatus: "RECEIVED"
+
+        };
+
+        // Save the completed state locally to prevent accidental resubmission.
+        try {
+
+            localStorage.setItem(
+
+                storageKey,
+
+                JSON.stringify({
+
+                    submitted: true,
+
+                    result: finalResult
+
+                })
+
+            );
+
+        } catch (error) {
+
+            console.warn(
+                "Local submission state could not be saved.",
+                error
+            );
+
+        }
+
+        if (document.fullscreenElement) {
+
+            document.exitFullscreen().catch(() => {});
+
+        }
+
+        examPage.classList.add("hidden");
+
+        resultPage.classList.remove("hidden");
+
+        showResultSummary();
+
     } catch (error) {
-        console.warn("Could not save submission state:", error);
+
+        console.error("Submission failed:", error);
+
+        submissionInProgress = false;
+
+        // Keep the exam frozen until the student retries.
+        examStarted = false;
+
+        submitButton.disabled = false;
+
+        submitButton.textContent = "Retry Submission";
+
+        document.getElementById("resultHeading").textContent =
+            "Submission Failed";
+
+        document.getElementById("resultHeading").className = "";
+
+        document.getElementById("resultDescription").textContent =
+            "Your examination has not yet been confirmed by GitHub.";
+
+        document.getElementById("resultStatus").classList.add("hidden");
+
+        document.getElementById("retryArea").classList.remove("hidden");
+
+        document.getElementById("errorMessage").textContent =
+            error.message;
+
+        // Keep the frozen answers available for retry.
+        resultPage.classList.remove("hidden");
+
+        examPage.classList.add("hidden");
+
     }
 
-    examPage.classList.add("hidden");
-    resultPage.classList.remove("hidden");
+}
 
-    showResultSummary();
 
-    // Prepare the download immediately.
-    downloadResult();
+/* =========================================
+   RETRY SUBMISSION
+========================================= */
+
+async function retrySubmission() {
+
+    if (examSubmitted || submissionInProgress) return;
+
+    if (!pendingPayload) {
+
+        alert("No pending submission was found.");
+
+        return;
+
+    }
+
+    submissionInProgress = true;
+
+    const retryButton =
+        document.getElementById("retryButton");
+
+    retryButton.disabled = true;
+
+    retryButton.textContent = "Retrying...";
+
+    try {
+
+        const response = await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type": "application/json"
+
+            },
+
+            body: JSON.stringify(pendingPayload)
+
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+
+            throw new Error(
+                result.message || "Submission failed again."
+            );
+
+        }
+
+        examSubmitted = true;
+
+        submissionInProgress = false;
+
+        finalResult = {
+
+            ...pendingPayload,
+
+            submissionId: result.submissionId,
+
+            filePath: result.filePath,
+
+            serverReceivedAt: new Date().toISOString(),
+
+            submissionStatus: "RECEIVED"
+
+        };
+
+        try {
+
+            localStorage.setItem(
+
+                storageKey,
+
+                JSON.stringify({
+
+                    submitted: true,
+
+                    result: finalResult
+
+                })
+
+            );
+
+        } catch (error) {
+
+            console.warn(error);
+
+        }
+
+        showResultSummary();
+
+    } catch (error) {
+
+        submissionInProgress = false;
+
+        retryButton.disabled = false;
+
+        retryButton.textContent = "Retry Submission";
+
+        document.getElementById("errorMessage").textContent =
+            error.message;
+
+    }
 
 }
 
@@ -1327,10 +1728,30 @@ function submitExam(automatic) {
 
 function showResultSummary() {
 
-    const summary = document.getElementById("resultSummary");
+    const summary =
+        document.getElementById("resultSummary");
 
-    const attempted = finalResult.attemptedQuestions;
-    const unanswered = questions.length - attempted;
+    const attempted =
+        finalResult.attemptedQuestions;
+
+    const unanswered =
+        questions.length - attempted;
+
+    document.getElementById("resultHeading").textContent =
+        "Submission Successful!";
+
+    document.getElementById("resultHeading").className =
+        "result-success";
+
+    document.getElementById("resultDescription").textContent =
+        "Your examination has been received by the faculty repository.";
+
+    document.getElementById("resultStatus").classList.remove("hidden");
+
+    document.getElementById("resultStatus").textContent =
+        "Your Java code and examination details have been saved successfully.";
+
+    document.getElementById("retryArea").classList.add("hidden");
 
     summary.innerHTML = `
 
@@ -1366,62 +1787,24 @@ function showResultSummary() {
 
         <div class="result-item">
             <strong>Submission Type</strong>
-            <span>${finalResult.automaticSubmission ? "Automatic" : "Manual"}</span>
+            <span>
+                ${finalResult.automaticSubmission ? "Automatic" : "Manual"}
+            </span>
+        </div>
+
+        <div class="result-item">
+            <strong>Submission ID</strong>
+            <span>${escapeHTML(finalResult.submissionId)}</span>
         </div>
 
         <div class="result-item">
             <strong>Submitted At</strong>
-            <span>${new Date(finalResult.submittedAt).toLocaleString()}</span>
-        </div>
-
-        <div class="instructions">
-            Your code has been included in the downloaded JSON file.
-            Marks are pending faculty evaluation.
+            <span>
+                ${new Date(finalResult.submittedAt).toLocaleString()}
+            </span>
         </div>
 
     `;
-
-}
-
-
-/* =========================================
-   DOWNLOAD JSON RESULT
-========================================= */
-
-function downloadResult() {
-
-    if (!finalResult) {
-        alert("Result is not available.");
-        return;
-    }
-
-    const blob = new Blob(
-        [JSON.stringify(finalResult, null, 2)],
-        { type: "application/json" }
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-
-    const safeName = finalResult.studentName
-        .replace(/[^a-z0-9_-]/gi, "_");
-
-    const safeId = finalResult.studentId
-        .replace(/[^a-z0-9_-]/gi, "_");
-
-    link.href = url;
-
-    link.download =
-        safeName + "_" + safeId + "_result.json";
-
-    document.body.appendChild(link);
-
-    link.click();
-
-    link.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
 
 }
 
@@ -1435,9 +1818,13 @@ function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
 
         "&": "&amp;",
+
         "<": "&lt;",
+
         ">": "&gt;",
+
         '"': "&quot;",
+
         "'": "&#039;"
 
     })[char]);
