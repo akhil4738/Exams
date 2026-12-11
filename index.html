@@ -1,15 +1,1450 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java DSA Exam Portal</title><link rel="stylesheet" href="styles.css"><script src="config.js"></script><script src="api.js"></script></head>
-<body><header class="topbar"><div class="brand">⌘ Java DSA Exam Portal</div><div class="small">Student Assessment</div></header>
-<main class="wrap">
-<section id="loginView" class="panel" style="max-width:520px;margin:55px auto"><h1>Student examination login</h1><p class="muted">Enter the Exam ID shared by your faculty and your registered details.</p><div class="field"><label for="examId">Exam ID</label><input id="examId" placeholder="e.g. JAVA-DSA-DEC26" autocomplete="off"></div><div class="field"><label for="rollNo">Roll number</label><input id="rollNo" placeholder="Your college roll number" autocomplete="off"></div><div class="field"><label for="studentName">Full name</label><input id="studentName" placeholder="Your full name" autocomplete="name"></div><button id="loginBtn" style="width:100%">Enter examination</button><p id="loginMessage" class="small muted" role="status"></p><p class="small muted">By entering, you agree that your code and exam activity will be recorded.</p></section>
-<section id="examView" class="hidden">
- <div class="split panel"><div><strong id="examTitle">Java DSA Assessment</strong><div class="small muted" id="studentInfo"></div></div><div style="text-align:right"><div class="small muted">TIME REMAINING</div><div class="timer" id="timer">60:00</div></div></div>
- <div class="grid" style="margin-top:16px;grid-template-columns:minmax(0,1fr) 270px">
-  <section class="panel"><div class="split"><div><span class="pill" id="questionTag">Question 1 of 2</span><h2 id="questionTitle">Question title</h2></div><span class="pill" id="questionMarks">50 marks</span></div><div id="questionDescription"></div><div class="notice small" id="questionConstraints"></div><h3>Java 17 Solution</h3><div id="editor" class="editor"></div><div class="actions"><button id="runBtn">▶ Run sample tests</button><button class="secondary" id="saveBtn">Save draft</button><button class="secondary" id="submitQuestionBtn">Submit answer</button></div><h3>Execution output</h3><div id="output" class="output">Run your code to see the output.</div><p id="questionStatus" class="small muted"></p><div class="split" style="margin-top:16px"><button class="secondary" id="prevBtn">← Previous</button><button id="nextBtn">Next question →</button></div></section>
-  <aside class="panel"><h3>Exam navigation</h3><div class="nav" id="questionNav"></div><hr style="border:0;border-top:1px solid #edf0f5;margin:18px 0"><p class="small muted">Candidate</p><strong id="sideName"></strong><p class="small muted" id="sideRoll"></p><p class="small muted">Duration: 60 minutes<br>Questions: 2<br>Maximum marks: 100</p><div class="notice">Your latest saved code is retained when you move between questions. Final submission is permanent.</div><button class="danger" id="finalSubmitBtn" style="width:100%;margin-top:14px">Finish & submit exam</button></aside>
- </div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Coding Examination</title>
+
+<style>
+:root {
+    --primary: #2563eb;
+    --dark: #172554;
+    --background: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #172033;
+    --muted: #64748b;
+    --success: #15803d;
+    --danger: #dc2626;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 16px;
+    background: var(--primary);
+    color: white;
+}
+
+button:hover {
+    opacity: .9;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.secondary {
+    background: #475569;
+}
+
+.danger {
+    background: var(--danger);
+}
+
+.success {
+    background: var(--success);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* HEADER */
+
+.header {
+    background: var(--dark);
+    color: white;
+    padding: 17px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.header p {
+    margin: 5px 0 0;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.timer {
+    background: #1e40af;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: bold;
+    min-width: 115px;
+    text-align: center;
+}
+
+.timer.warning {
+    background: #b91c1c;
+}
+
+/* GENERAL */
+
+.container {
+    max-width: 1250px;
+    margin: 25px auto;
+    padding: 0 18px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    margin-bottom: 17px;
+}
+
+input:focus, textarea:focus {
+    outline: 2px solid #93c5fd;
+    border-color: var(--primary);
+}
+
+/* START PAGE */
+
+.start-card {
+    max-width: 650px;
+    margin: 45px auto;
+}
+
+.start-card h1 {
+    color: var(--dark);
+}
+
+.instructions {
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    padding: 15px;
+    margin: 20px 0;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* EXAM LAYOUT */
+
+.exam-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.sidebar {
+    position: sticky;
+    top: 15px;
+}
+
+.question-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin: 15px 0;
+}
+
+.question-number {
+    background: #e2e8f0;
+    color: #334155;
+    padding: 12px 5px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.question-number.active {
+    background: var(--primary);
+    color: white;
+}
+
+.question-number.answered {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.question-number.active.answered {
+    background: var(--primary);
+    color: white;
+}
+
+.progress {
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: var(--success);
+    transition: width .2s;
+}
+
+.question-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.question-title {
+    font-size: 23px;
+    margin: 18px 0 12px;
+}
+
+.question-description {
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.example {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    margin: 15px 0;
+    line-height: 1.7;
+}
+
+.example pre {
+    white-space: pre-wrap;
+    margin: 5px 0;
+    font-family: Consolas, monospace;
+}
+
+/* CODE EDITOR */
+
+.editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #1e293b;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 8px 8px 0 0;
+}
+
+textarea {
+    width: 100%;
+    min-height: 340px;
+    resize: vertical;
+    padding: 17px;
+    background: #0f172a;
+    color: #e2e8f0;
+    border: none;
+    border-radius: 0 0 8px 8px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    tab-size: 4;
+}
+
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+.editor-note {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.exam-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.violation-box {
+    background: #fff7ed;
+    color: #9a3412;
+    border: 1px solid #fed7aa;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* RESULT */
+
+.result-card {
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+.result-success {
+    color: var(--success);
+}
+
+.result-item {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+@media(max-width: 800px) {
+    .exam-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    .question-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .header {
+        padding: 14px;
+    }
+}
+
+@media(max-width: 500px) {
+    .header h2 {
+        font-size: 16px;
+    }
+
+    .timer {
+        font-size: 16px;
+        min-width: 95px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    textarea {
+        min-height: 280px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- START PAGE -->
+
+<section id="startPage">
+
+    <header class="header">
+        <div>
+            <h2>Java Coding Examination</h2>
+            <p>Technical Assessment | Skill Cluster 1</p>
+        </div>
+        <div>MEGHA GROUP</div>
+    </header>
+
+    <div class="container">
+
+        <div class="card start-card">
+
+            <h1>Welcome to the Examination</h1>
+            <p class="muted">
+                Read the instructions carefully before starting.
+            </p>
+
+            <form id="studentForm">
+
+                <label for="studentName">Student Name</label>
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label for="studentId">Student ID / Roll Number</label>
+                <input
+                    type="text"
+                    id="studentId"
+                    placeholder="Enter your roll number"
+                    required
+                >
+
+                <div class="instructions">
+                    <strong>Examination Instructions</strong>
+                    <ul>
+                        <li>Duration: 60 minutes.</li>
+                        <li>Total questions: 5.</li>
+                        <li>Maximum marks: 50.</li>
+                        <li>Each question carries 10 marks.</li>
+                        <li>Write your Java code in the provided editor.</li>
+                        <li>Use the question navigation to move between questions.</li>
+                        <li>Your code is saved in this browser while taking the exam.</li>
+                        <li>Tab switching and leaving the exam window are recorded.</li>
+                        <li>Submit before the timer reaches zero.</li>
+                        <li>After submission, download and send your JSON result file.</li>
+                    </ul>
+                </div>
+
+                <button type="submit" style="width:100%">
+                    Start Examination
+                </button>
+
+            </form>
+
+            <p class="muted">
+                Note: Java code execution is not available in this static version.
+            </p>
+
+        </div>
+
+    </div>
 </section>
-<section id="doneView" class="panel hidden" style="max-width:650px;margin:55px auto;text-align:center"><h1>Examination submitted</h1><p id="doneMessage" class="muted">Your responses have been recorded.</p><div id="doneScore"></div></section>
-</main>
-<script src="student.js"></script></body></html>
+
+
+<!-- EXAM PAGE -->
+
+<section id="examPage" class="hidden">
+
+    <header class="header">
+
+        <div>
+            <h2>Java Coding Examination</h2>
+            <p id="studentDisplay">Student</p>
+        </div>
+
+        <div>
+            <div class="timer" id="timer">60:00</div>
+            <small>Time Remaining</small>
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <div class="exam-layout">
+
+            <!-- SIDEBAR -->
+
+            <aside class="card sidebar">
+
+                <h3>Question Navigation</h3>
+
+                <p class="muted">
+                    Green = Code entered | Blue = Current question
+                </p>
+
+                <div class="question-grid" id="questionGrid"></div>
+
+                <p>
+                    <strong>Progress</strong>
+                    <span id="progressText" style="float:right">0 / 5</span>
+                </p>
+
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+                <div class="violation-box">
+                    <strong>Exam Monitoring</strong>
+                    <p>
+                        Tab / window changes:
+                        <strong id="violationCount">0</strong>
+                    </p>
+                    <p id="monitorMessage">
+                        Monitoring active.
+                    </p>
+                </div>
+
+                <button
+                    class="secondary"
+                    onclick="enterFullscreen()"
+                    style="width:100%;margin-top:15px"
+                >
+                    Enter Full Screen
+                </button>
+
+                <button
+                    class="danger"
+                    onclick="confirmSubmit()"
+                    style="width:100%;margin-top:10px"
+                >
+                    Submit Examination
+                </button>
+
+            </aside>
+
+
+            <!-- QUESTION AREA -->
+
+            <section class="card">
+
+                <div class="question-meta">
+                    <span id="questionCounter">Question 1 of 5</span>
+                    <span id="questionMarks">10 Marks</span>
+                </div>
+
+                <h2 class="question-title" id="questionTitle"></h2>
+
+                <div
+                    class="question-description"
+                    id="questionDescription"
+                ></div>
+
+                <div class="example" id="questionExample"></div>
+
+                <div style="margin-top:22px">
+
+                    <div class="editor-header">
+                        <strong>Java Code Editor</strong>
+                        <span>Language: Java</span>
+                    </div>
+
+                    <textarea
+                        id="codeEditor"
+                        spellcheck="false"
+                        autocapitalize="off"
+                        autocomplete="off"
+                        placeholder="Write your Java program here..."
+                    ></textarea>
+
+                    <div class="editor-note">
+                        Use the main method and submit your complete Java source code.
+                        Your code is saved automatically in this browser.
+                    </div>
+
+                </div>
+
+                <div class="exam-actions">
+
+                    <button
+                        class="secondary"
+                        id="previousButton"
+                        onclick="previousQuestion()"
+                    >
+                        Previous
+                    </button>
+
+                    <button
+                        id="nextButton"
+                        onclick="nextQuestion()"
+                    >
+                        Save & Next
+                    </button>
+
+                </div>
+
+                <p class="muted" id="saveStatus">
+                    Draft saved locally.
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<!-- RESULT PAGE -->
+
+<section id="resultPage" class="hidden">
+
+    <header class="header">
+        <div>
+            <h2>Examination Submitted</h2>
+            <p>Java Coding Examination</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="card result-card">
+
+            <h1 class="result-success">Submission Successful!</h1>
+
+            <p>
+                Your examination response has been prepared.
+                Download your result JSON file and send it to your faculty.
+            </p>
+
+            <div id="resultSummary"></div>
+
+            <button
+                class="success"
+                onclick="downloadResult()"
+                style="width:100%;margin-top:20px"
+            >
+                Download Result JSON
+            </button>
+
+            <p class="muted">
+                Keep the downloaded JSON file safe. It contains your submitted
+                answers and source code.
+            </p>
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<script>
+
+/* =========================================
+   EXAM CONFIGURATION
+========================================= */
+
+const EXAM_DURATION_MINUTES = 60;
+const TOTAL_MARKS = 50;
+const QUESTION_MARKS = 10;
+
+const questions = [
+
+    {
+        id: "JAVA001",
+        title: "Second Largest Distinct Element",
+
+        description:
+`Write a Java program to find the second largest distinct element in an integer array.
+
+Requirements:
+1. Read the array elements.
+2. Find the second largest distinct element.
+3. Do not sort the array.
+4. Handle arrays that do not contain a second distinct largest element.`,
+
+        example:
+`Input:
+5
+10 20 5 8 20
+
+Output:
+10
+
+Explanation:
+The largest element is 20.
+The second largest distinct element is 10.`
+    },
+
+    {
+        id: "JAVA002",
+        title: "Matrix Diagonal Sum",
+
+        description:
+`Write a Java program to calculate the sum of the primary and secondary diagonals of a square matrix.
+
+Requirements:
+1. Read an N x N matrix.
+2. Calculate the primary diagonal sum.
+3. Calculate the secondary diagonal sum.
+4. If both diagonals overlap at the center, count the center element only once in the combined sum.`,
+
+        example:
+`Input:
+3
+1 2 3
+4 5 6
+7 8 9
+
+Output:
+Primary Diagonal Sum: 15
+Secondary Diagonal Sum: 15
+Combined Sum: 25`
+    },
+
+    {
+        id: "JAVA003",
+        title: "First Non-Repeating Character",
+
+        description:
+`Write a Java program to find the first non-repeating character in a given string.
+
+Requirements:
+1. Read a string.
+2. Find the first character that occurs only once.
+3. Consider character positions from left to right.
+4. Display an appropriate message if every character repeats.`,
+
+        example:
+`Input:
+swiss
+
+Output:
+w
+
+Explanation:
+The character 's' repeats.
+The first non-repeating character is 'w'.`
+    },
+
+    {
+        id: "JAVA004",
+        title: "Rotate Array by K Positions",
+
+        description:
+`Write a Java program to rotate an integer array to the right by K positions.
+
+Requirements:
+1. Read the array size.
+2. Read array elements.
+3. Read the value of K.
+4. Rotate the array to the right.
+5. Handle K values greater than the array size.`,
+
+        example:
+`Input:
+5
+1 2 3 4 5
+2
+
+Output:
+4 5 1 2 3
+
+Explanation:
+The array is rotated two positions to the right.`
+    },
+
+    {
+        id: "JAVA005",
+        title: "Balanced Parentheses",
+
+        description:
+`Write a Java program to check whether an expression contains balanced parentheses.
+
+Consider the following brackets:
+(), {}, []
+
+Requirements:
+1. Read an expression.
+2. Check whether opening and closing brackets match.
+3. Use a Stack or an equivalent data structure.
+4. Display whether the expression is balanced.`,
+
+        example:
+`Input:
+{[()]}
+
+Output:
+Balanced
+
+Input:
+{[(])}
+
+Output:
+Not Balanced`
+    }
+
+];
+
+
+/* =========================================
+   APPLICATION STATE
+========================================= */
+
+let student = {
+    name: "",
+    id: ""
+};
+
+let currentQuestion = 0;
+let answers = {};
+let violations = 0;
+
+let remainingSeconds = EXAM_DURATION_MINUTES * 60;
+let timerInterval = null;
+let examStarted = false;
+let examSubmitted = false;
+let finalResult = null;
+
+let storageKey = "";
+
+
+/* =========================================
+   ELEMENT REFERENCES
+========================================= */
+
+const startPage = document.getElementById("startPage");
+const examPage = document.getElementById("examPage");
+const resultPage = document.getElementById("resultPage");
+
+const codeEditor = document.getElementById("codeEditor");
+
+
+/* =========================================
+   START EXAM
+========================================= */
+
+document.getElementById("studentForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        student.name = document
+            .getElementById("studentName")
+            .value.trim();
+
+        student.id = document
+            .getElementById("studentId")
+            .value.trim();
+
+        if (!student.name || !student.id) {
+            alert("Please enter your name and student ID.");
+            return;
+        }
+
+        storageKey = "javaExam_" +
+            student.id.replace(/[^a-z0-9_-]/gi, "_");
+
+        const existingDraft = localStorage.getItem(storageKey);
+
+        if (existingDraft) {
+
+            const resume = confirm(
+                "A saved exam draft was found for this student ID. Resume it?"
+            );
+
+            if (resume) {
+
+                try {
+                    const saved = JSON.parse(existingDraft);
+
+                    if (saved.submitted) {
+                        alert("This exam has already been submitted in this browser.");
+                        return;
+                    }
+
+                    answers = saved.answers || {};
+                    currentQuestion = Math.min(
+                        Math.max(Number(saved.currentQuestion) || 0, 0),
+                        questions.length - 1
+                    );
+                    violations = Number(saved.violations) || 0;
+                    remainingSeconds = Math.max(
+                        0,
+                        Math.min(
+                            EXAM_DURATION_MINUTES * 60,
+                            Number(saved.remainingSeconds) ||
+                            EXAM_DURATION_MINUTES * 60
+                        )
+                    );
+
+                } catch (error) {
+                    console.error("Could not restore draft:", error);
+                    answers = {};
+                }
+
+            } else {
+                localStorage.removeItem(storageKey);
+                answers = {};
+                currentQuestion = 0;
+                violations = 0;
+                remainingSeconds = EXAM_DURATION_MINUTES * 60;
+            }
+        }
+
+        if (remainingSeconds <= 0) {
+            alert("The saved exam time has expired. Start a fresh exam using a new student ID.");
+            return;
+        }
+
+        examStarted = true;
+
+        startPage.classList.add("hidden");
+        examPage.classList.remove("hidden");
+
+        document.getElementById("studentDisplay").textContent =
+            student.name + " | " + student.id;
+
+        renderQuestion();
+        renderNavigation();
+        updateViolations();
+
+        saveDraft();
+        startTimer();
+
+    }
+);
+
+
+/* =========================================
+   QUESTION RENDERING
+========================================= */
+
+function renderQuestion() {
+
+    const question = questions[currentQuestion];
+
+    document.getElementById("questionCounter").textContent =
+        `Question ${currentQuestion + 1} of ${questions.length}`;
+
+    document.getElementById("questionMarks").textContent =
+        QUESTION_MARKS + " Marks";
+
+    document.getElementById("questionTitle").textContent =
+        question.title;
+
+    document.getElementById("questionDescription").textContent =
+        question.description;
+
+    document.getElementById("questionExample").innerHTML =
+        "<strong>Sample Input / Output</strong><pre>" +
+        escapeHTML(question.example) +
+        "</pre>";
+
+    codeEditor.value = answers[question.id] || "";
+
+    document.getElementById("previousButton").disabled =
+        currentQuestion === 0;
+
+    document.getElementById("nextButton").textContent =
+        currentQuestion === questions.length - 1
+            ? "Save Answer"
+            : "Save & Next";
+
+    renderNavigation();
+}
+
+
+/* =========================================
+   QUESTION NAVIGATION
+========================================= */
+
+function renderNavigation() {
+
+    const grid = document.getElementById("questionGrid");
+
+    grid.innerHTML = "";
+
+    questions.forEach((question, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "question-number";
+
+        if (index === currentQuestion) {
+            button.classList.add("active");
+        }
+
+        if ((answers[question.id] || "").trim().length > 0) {
+            button.classList.add("answered");
+        }
+
+        button.textContent = index + 1;
+
+        button.onclick = function() {
+            saveCurrentAnswer();
+            currentQuestion = index;
+            renderQuestion();
+            saveDraft();
+        };
+
+        grid.appendChild(button);
+
+    });
+
+    updateProgress();
+}
+
+
+function saveCurrentAnswer() {
+
+    const question = questions[currentQuestion];
+
+    answers[question.id] = codeEditor.value;
+
+    updateProgress();
+    saveDraft();
+
+    document.getElementById("saveStatus").textContent =
+        "Draft saved locally at " + new Date().toLocaleTimeString();
+
+}
+
+
+function previousQuestion() {
+
+    if (currentQuestion <= 0) return;
+
+    saveCurrentAnswer();
+
+    currentQuestion--;
+
+    renderQuestion();
+
+}
+
+
+function nextQuestion() {
+
+    saveCurrentAnswer();
+
+    if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        renderQuestion();
+    } else {
+        alert("Last question reached. You can review your answers or submit the examination.");
+    }
+
+}
+
+
+/* =========================================
+   PROGRESS
+========================================= */
+
+function updateProgress() {
+
+    const answered = questions.filter(question =>
+        (answers[question.id] || "").trim().length > 0
+    ).length;
+
+    const percentage = (answered / questions.length) * 100;
+
+    document.getElementById("progressText").textContent =
+        answered + " / " + questions.length;
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+}
+
+
+/* =========================================
+   AUTO SAVE
+========================================= */
+
+codeEditor.addEventListener("input", function() {
+
+    saveCurrentAnswer();
+    renderNavigation();
+
+});
+
+
+function saveDraft() {
+
+    if (!storageKey || examSubmitted) return;
+
+    const draft = {
+        student,
+        answers,
+        currentQuestion,
+        violations,
+        remainingSeconds,
+        submitted: false
+    };
+
+    try {
+        localStorage.setItem(storageKey, JSON.stringify(draft));
+    } catch (error) {
+        console.warn("Browser storage is unavailable:", error);
+    }
+
+}
+
+
+/* =========================================
+   TIMER
+========================================= */
+
+function startTimer() {
+
+    updateTimerDisplay();
+
+    timerInterval = setInterval(function() {
+
+        if (examSubmitted) return;
+
+        remainingSeconds--;
+
+        updateTimerDisplay();
+        saveDraft();
+
+        if (remainingSeconds <= 0) {
+
+            clearInterval(timerInterval);
+
+            alert("Your examination time has expired. Your answers will now be submitted.");
+
+            submitExam(true);
+
+        }
+
+    }, 1000);
+
+}
+
+
+function updateTimerDisplay() {
+
+    const minutes = Math.floor(remainingSeconds / 60);
+    const seconds = remainingSeconds % 60;
+
+    const display =
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(seconds).padStart(2, "0");
+
+    const timer = document.getElementById("timer");
+
+    timer.textContent = display;
+
+    if (remainingSeconds <= 300) {
+        timer.classList.add("warning");
+    }
+
+}
+
+
+/* =========================================
+   EXAM MONITORING
+========================================= */
+
+document.addEventListener("visibilitychange", function() {
+
+    if (!examStarted || examSubmitted) return;
+
+    if (document.hidden) {
+        recordViolation("Browser tab or window changed.");
+    }
+
+});
+
+
+window.addEventListener("blur", function() {
+
+    if (!examStarted || examSubmitted) return;
+
+    recordViolation("Exam window lost focus.");
+
+});
+
+
+function recordViolation(message) {
+
+    violations++;
+
+    updateViolations();
+
+    saveDraft();
+
+    document.getElementById("monitorMessage").textContent =
+        message;
+
+}
+
+
+function updateViolations() {
+
+    document.getElementById("violationCount").textContent =
+        violations;
+
+}
+
+
+/* =========================================
+   FULL SCREEN
+========================================= */
+
+async function enterFullscreen() {
+
+    try {
+
+        if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+        }
+
+    } catch (error) {
+
+        alert("Full-screen mode is not supported or was blocked by the browser.");
+
+    }
+
+}
+
+
+/* =========================================
+   SUBMISSION
+========================================= */
+
+function confirmSubmit() {
+
+    if (examSubmitted) return;
+
+    saveCurrentAnswer();
+
+    const attempted = questions.filter(question =>
+        (answers[question.id] || "").trim().length > 0
+    ).length;
+
+    const confirmation = confirm(
+        "Are you sure you want to submit your examination?\n\n" +
+        "Attempted: " + attempted + " / " + questions.length +
+        "\nUnattempted: " + (questions.length - attempted)
+    );
+
+    if (confirmation) {
+        submitExam(false);
+    }
+
+}
+
+
+function submitExam(automatic) {
+
+    if (examSubmitted) return;
+
+    saveCurrentAnswer();
+
+    examSubmitted = true;
+    examStarted = false;
+
+    clearInterval(timerInterval);
+
+    if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+    }
+
+    const attemptedQuestions = questions.filter(question =>
+        (answers[question.id] || "").trim().length > 0
+    ).length;
+
+    const answerList = questions.map(question => ({
+
+        questionId: question.id,
+        title: question.title,
+
+        sourceCode: answers[question.id] || "",
+
+        // Java execution is not enabled in this static version.
+        // Faculty should evaluate the submitted source code.
+        demoMarks: 0,
+        maximumMarks: QUESTION_MARKS,
+        testsPassed: 0,
+        totalTests: 0
+
+    }));
+
+    finalResult = {
+
+        schemaVersion: 1,
+
+        studentName: student.name,
+        studentId: student.id,
+
+        submittedAt: new Date().toISOString(),
+
+        totalMarks: 0,
+        maximumMarks: TOTAL_MARKS,
+
+        attemptedQuestions: attemptedQuestions,
+
+        violations: violations,
+
+        automaticSubmission: automatic,
+
+        timeAllowedMinutes: EXAM_DURATION_MINUTES,
+
+        timeRemainingSeconds: remainingSeconds,
+
+        answers: answerList
+
+    };
+
+    // Preserve submission state in this browser.
+    try {
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify({
+                submitted: true,
+                result: finalResult
+            })
+        );
+    } catch (error) {
+        console.warn("Could not save submission state:", error);
+    }
+
+    examPage.classList.add("hidden");
+    resultPage.classList.remove("hidden");
+
+    showResultSummary();
+
+    // Prepare the download immediately.
+    downloadResult();
+
+}
+
+
+/* =========================================
+   RESULT SUMMARY
+========================================= */
+
+function showResultSummary() {
+
+    const summary = document.getElementById("resultSummary");
+
+    const attempted = finalResult.attemptedQuestions;
+    const unanswered = questions.length - attempted;
+
+    summary.innerHTML = `
+
+        <div class="result-item">
+            <strong>Student Name</strong>
+            <span>${escapeHTML(finalResult.studentName)}</span>
+        </div>
+
+        <div class="result-item">
+            <strong>Student ID</strong>
+            <span>${escapeHTML(finalResult.studentId)}</span>
+        </div>
+
+        <div class="result-item">
+            <strong>Attempted Questions</strong>
+            <span>${attempted} / ${questions.length}</span>
+        </div>
+
+        <div class="result-item">
+            <strong>Unattempted Questions</strong>
+            <span>${unanswered}</span>
+        </div>
+
+        <div class="result-item">
+            <strong>Maximum Marks</strong>
+            <span>${TOTAL_MARKS}</span>
+        </div>
+
+        <div class="result-item">
+            <strong>Recorded Violations</strong>
+            <span>${finalResult.violations}</span>
+        </div>
+
+        <div class="result-item">
+            <strong>Submission Type</strong>
+            <span>${finalResult.automaticSubmission ? "Automatic" : "Manual"}</span>
+        </div>
+
+        <div class="result-item">
+            <strong>Submitted At</strong>
+            <span>${new Date(finalResult.submittedAt).toLocaleString()}</span>
+        </div>
+
+        <div class="instructions">
+            Your code has been included in the downloaded JSON file.
+            Marks are pending faculty evaluation.
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================
+   DOWNLOAD JSON RESULT
+========================================= */
+
+function downloadResult() {
+
+    if (!finalResult) {
+        alert("Result is not available.");
+        return;
+    }
+
+    const blob = new Blob(
+        [JSON.stringify(finalResult, null, 2)],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    const safeName = finalResult.studentName
+        .replace(/[^a-z0-9_-]/gi, "_");
+
+    const safeId = finalResult.studentId
+        .replace(/[^a-z0-9_-]/gi, "_");
+
+    link.href = url;
+
+    link.download =
+        safeName + "_" + safeId + "_result.json";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+}
+
+
+/* =========================================
+   HTML ESCAPE
+========================================= */
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+
+    })[char]);
+
+}
+
+</script>
+
+</body>
+</html>
