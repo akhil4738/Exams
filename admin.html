@@ -1,8 +1,503 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java DSA Admin</title><link rel="stylesheet" href="styles.css"><script src="config.js"></script><script src="api.js"></script></head><body><header class="topbar"><div class="brand">⌘ Java DSA Exam Portal</div><div class="small">Faculty Administration</div></header><main class="wrap">
-<section id="adminLogin" class="panel" style="max-width:480px;margin:55px auto"><h1>Admin sign in</h1><p class="muted">Use the admin secret configured in Google Apps Script properties.</p><div class="field"><label>Admin secret</label><input id="adminSecret" type="password" autocomplete="current-password"></div><button id="adminLoginBtn">Open dashboard</button><p id="adminLoginMsg" class="small muted"></p></section>
-<section id="dashboard" class="hidden"><div class="split"><div><h1>Admin dashboard</h1><p class="muted">Manage examinations and review student performance.</p></div><button class="secondary" id="refreshBtn">Refresh data</button></div>
-<div class="stat-grid" id="stats"></div><div class="grid" style="margin-top:18px"><section class="panel"><h2>Create examination</h2><div class="field"><label>Exam title</label><input id="newTitle" value="Java DSA Assessment"></div><div class="field"><label>Exam ID (unique)</label><input id="newExamId" placeholder="JAVA-DSA-DEC26"></div><div class="field"><label>Duration (minutes)</label><input id="newDuration" type="number" min="10" max="180" value="60"></div><div class="field"><label>Maximum marks per question</label><input id="newMarks" type="number" value="50" min="1" max="100"></div><button id="createExamBtn">Create exam with 2 sample questions</button><p class="small muted" id="createMsg"></p></section>
-<section class="panel"><h2>Exam controls</h2><div class="field"><label>Select exam</label><select id="examSelect" style="padding:11px;border:1px solid #d6dce8;border-radius:8px;width:100%"><option value="">Choose exam</option></select></div><div class="actions"><button id="openExamBtn">View submissions</button><button class="secondary" id="copyLinkBtn">Copy student link</button><button class="secondary" id="exportBtn">Export CSV</button></div><p class="small muted" id="examControlMsg"></p></section></div>
-<section class="panel" style="margin-top:18px"><div class="split"><h2>Student submissions</h2><span class="pill" id="submissionCount">0 records</span></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Roll No.</th><th>Started</th><th>Submitted</th><th>Q1</th><th>Q2</th><th>Total</th><th>Details</th></tr></thead><tbody id="submissionRows"><tr><td colspan="8" class="muted">Select an exam to view submissions.</td></tr></tbody></table></div></section>
-<section class="panel" style="margin-top:18px"><h2>Submission details</h2><div id="detailPane" class="muted small">Select View for a student to inspect code and test results.</div></section>
-</section></main><script src="admin.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Exam - Faculty Dashboard</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    color: #172033;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 22px 5%;
+}
+
+header h1 { margin: 0 0 6px; }
+header p { margin: 0; color: #cbd5e1; }
+
+main {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 0 18px;
+}
+
+.panel, .stat {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.upload-area {
+    border: 2px dashed #94a3b8;
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+}
+
+input[type="file"], input[type="search"] {
+    margin-top: 12px;
+    padding: 10px;
+    max-width: 100%;
+}
+
+button {
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 15px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    margin: 5px 4px 5px 0;
+}
+
+button:hover { background: #1d4ed8; }
+
+button.secondary { background: #475569; }
+button.danger { background: #b91c1c; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+}
+
+.stat small {
+    color: #64748b;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.stat strong {
+    font-size: 27px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 850px;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    font-size: 14px;
+    vertical-align: top;
+}
+
+th {
+    background: #f8fafc;
+    color: #475569;
+}
+
+tr:hover td { background: #f8fafc; }
+
+#details {
+    display: none;
+    white-space: normal;
+}
+
+.answer {
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 14px;
+    margin: 12px 0;
+}
+
+.answer pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 14px;
+    border-radius: 7px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.muted { color: #64748b; }
+.status { margin-top: 12px; color: #166534; }
+
+@media (max-width: 600px) {
+    header { padding: 18px; }
+    main { margin-top: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Java Coding Exam Dashboard</h1>
+    <p>Faculty Result Management</p>
+</header>
+
+<main>
+
+    <section class="panel">
+        <h2>Import Student Results</h2>
+        <div class="upload-area">
+            <p>Select the JSON result files received from students.</p>
+            <input
+                type="file"
+                id="resultFiles"
+                accept=".json,application/json"
+                multiple
+            >
+            <br>
+            <button onclick="loadResults()">Load Results</button>
+            <p class="muted">
+                You can select multiple student JSON files at once.
+            </p>
+        </div>
+        <p id="status" class="status"></p>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <small>Total Submissions</small>
+            <strong id="totalStudents">0</strong>
+        </div>
+        <div class="stat">
+            <small>Average Marks</small>
+            <strong id="averageMarks">0</strong>
+        </div>
+        <div class="stat">
+            <small>Highest Marks</small>
+            <strong id="highestMarks">0</strong>
+        </div>
+        <div class="stat">
+            <small>Total Violations</small>
+            <strong id="totalViolations">0</strong>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Student Submissions</h2>
+
+        <input
+            type="search"
+            id="searchBox"
+            placeholder="Search by student name or ID..."
+            oninput="renderTable()"
+        >
+
+        <button onclick="exportCSV()">Export CSV</button>
+        <button class="secondary" onclick="clearResults()">Clear Results</button>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Student Name</th>
+                        <th>Student ID</th>
+                        <th>Marks</th>
+                        <th>Attempted</th>
+                        <th>Violations</th>
+                        <th>Submission Time</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsBody">
+                    <tr>
+                        <td colspan="8">No results loaded yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel" id="details">
+        <h2>Submission Details</h2>
+        <div id="detailsContent"></div>
+        <button class="secondary" onclick="closeDetails()">Close Details</button>
+    </section>
+
+</main>
+
+<script>
+let results = [];
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function normalizeResult(data) {
+    // Accept a single result object or an array of result objects.
+    if (Array.isArray(data)) return data;
+
+    if (data && Array.isArray(data.results)) return data.results;
+
+    if (data && data.result && typeof data.result === "object") {
+        return [data.result];
+    }
+
+    return [data];
+}
+
+async function loadResults() {
+    const files = document.getElementById("resultFiles").files;
+    const status = document.getElementById("status");
+
+    if (!files.length) {
+        status.textContent = "Please select at least one JSON file.";
+        return;
+    }
+
+    const loaded = [];
+    const errors = [];
+
+    for (const file of files) {
+        try {
+            const text = await file.text();
+            const parsed = JSON.parse(text);
+            const entries = normalizeResult(parsed);
+
+            for (const entry of entries) {
+                if (!entry || typeof entry !== "object") {
+                    throw new Error("Invalid result format");
+                }
+
+                loaded.push({
+                    ...entry,
+                    sourceFile: file.name,
+                    answers: Array.isArray(entry.answers) ? entry.answers : []
+                });
+            }
+        } catch (error) {
+            errors.push(file.name + ": " + error.message);
+        }
+    }
+
+    // Replace the current dashboard data with the newly selected files.
+    results = loaded;
+
+    updateStatistics();
+    renderTable();
+
+    status.textContent =
+        `${loaded.length} result(s) loaded.` +
+        (errors.length ? " Could not read: " + errors.join("; ") : "");
+}
+
+function updateStatistics() {
+    const total = results.length;
+
+    const marks = results.map(r => Number(r.totalMarks) || 0);
+    const average = total
+        ? marks.reduce((sum, mark) => sum + mark, 0) / total
+        : 0;
+
+    const highest = total ? Math.max(...marks) : 0;
+
+    const violations = results.reduce(
+        (sum, r) => sum + (Number(r.violations) || 0),
+        0
+    );
+
+    document.getElementById("totalStudents").textContent = total;
+    document.getElementById("averageMarks").textContent = average.toFixed(2);
+    document.getElementById("highestMarks").textContent = highest;
+    document.getElementById("totalViolations").textContent = violations;
+}
+
+function renderTable() {
+    const body = document.getElementById("resultsBody");
+    const search = document.getElementById("searchBox").value.toLowerCase();
+
+    const filtered = results.filter(r => {
+        const name = String(r.studentName || "").toLowerCase();
+        const id = String(r.studentId || "").toLowerCase();
+        return name.includes(search) || id.includes(search);
+    });
+
+    if (!filtered.length) {
+        body.innerHTML = `
+            <tr><td colspan="8">No matching submissions found.</td></tr>
+        `;
+        return;
+    }
+
+    body.innerHTML = filtered.map((r, index) => {
+        const actualIndex = results.indexOf(r);
+        const date = r.submittedAt
+            ? new Date(r.submittedAt).toLocaleString()
+            : "Not available";
+
+        return `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${escapeHTML(r.studentName || "Unknown")}</td>
+                <td>${escapeHTML(r.studentId || "Not provided")}</td>
+                <td>
+                    ${Number(r.totalMarks) || 0}
+                    /
+                    ${Number(r.maximumMarks) || 0}
+                </td>
+                <td>${Number(r.attemptedQuestions) || 0}</td>
+                <td>${Number(r.violations) || 0}</td>
+                <td>${escapeHTML(date)}</td>
+                <td>
+                    <button onclick="showDetails(${actualIndex})">
+                        View
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join("");
+}
+
+function showDetails(index) {
+    const r = results[index];
+    if (!r) return;
+
+    const answers = r.answers || [];
+
+    let html = `
+        <h3>${escapeHTML(r.studentName || "Unknown Student")}</h3>
+        <p><b>Student ID:</b> ${escapeHTML(r.studentId || "Not provided")}</p>
+        <p><b>Marks:</b> ${Number(r.totalMarks) || 0} /
+            ${Number(r.maximumMarks) || 0}</p>
+        <p><b>Attempted Questions:</b>
+            ${Number(r.attemptedQuestions) || 0}</p>
+        <p><b>Violations:</b> ${Number(r.violations) || 0}</p>
+        <p><b>Automatic Submission:</b>
+            ${r.automaticSubmission ? "Yes" : "No"}</p>
+        <p><b>Submitted At:</b>
+            ${escapeHTML(r.submittedAt || "Not available")}</p>
+        <p><b>Result File:</b> ${escapeHTML(r.sourceFile || "")}</p>
+        <hr>
+        <h3>Question Answers and Source Code</h3>
+    `;
+
+    if (!answers.length) {
+        html += "<p>No answer details found in this result file.</p>";
+    }
+
+    answers.forEach((answer, i) => {
+        html += `
+            <div class="answer">
+                <h4>
+                    ${i + 1}. ${escapeHTML(answer.title || answer.questionId || "Question")}
+                </h4>
+                <p>
+                    <b>Question ID:</b>
+                    ${escapeHTML(answer.questionId || "Not provided")}
+                </p>
+                <p>
+                    <b>Marks:</b>
+                    ${Number(answer.demoMarks ?? answer.marks) || 0}
+                    /
+                    ${Number(answer.maximumMarks) || 0}
+                </p>
+                <p>
+                    <b>Tests Passed:</b>
+                    ${Number(answer.testsPassed) || 0}
+                    /
+                    ${Number(answer.totalTests) || 0}
+                </p>
+                <b>Submitted Code:</b>
+                <pre>${escapeHTML(answer.sourceCode || answer.code || "No source code submitted.")}</pre>
+            </div>
+        `;
+    });
+
+    document.getElementById("detailsContent").innerHTML = html;
+    document.getElementById("details").style.display = "block";
+    document.getElementById("details").scrollIntoView({ behavior: "smooth" });
+}
+
+function closeDetails() {
+    document.getElementById("details").style.display = "none";
+}
+
+function csvCell(value) {
+    const text = String(value ?? "");
+    return '"' + text.replace(/"/g, '""') + '"';
+}
+
+function exportCSV() {
+    if (!results.length) {
+        alert("Load student results first.");
+        return;
+    }
+
+    const headers = [
+        "Student Name",
+        "Student ID",
+        "Total Marks",
+        "Maximum Marks",
+        "Attempted Questions",
+        "Violations",
+        "Submitted At",
+        "Automatic Submission",
+        "Result File"
+    ];
+
+    const rows = results.map(r => [
+        r.studentName,
+        r.studentId,
+        r.totalMarks,
+        r.maximumMarks,
+        r.attemptedQuestions,
+        r.violations,
+        r.submittedAt,
+        r.automaticSubmission ? "Yes" : "No",
+        r.sourceFile
+    ]);
+
+    const csv = [
+        headers.map(csvCell).join(","),
+        ...rows.map(row => row.map(csvCell).join(","))
+    ].join("\n");
+
+    const blob = new Blob(["\uFEFF" + csv], {
+        type: "text/csv;charset=utf-8;"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "java_exam_results.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+}
+
+function clearResults() {
+    if (!confirm("Clear all currently loaded results?")) return;
+
+    results = [];
+    document.getElementById("resultFiles").value = "";
+    document.getElementById("status").textContent = "";
+    document.getElementById("searchBox").value = "";
+    document.getElementById("details").style.display = "none";
+
+    updateStatistics();
+    renderTable();
+}
+</script>
+
+</body>
+</html>
