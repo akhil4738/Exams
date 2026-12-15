@@ -1,1 +1,690 @@
-test
+# Python Coding Examination – MIETW
+
+Save this code as `python.html`. It uses the same API endpoint as your Java examination. The API must accept the same submission JSON structure.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Coding Examination | MEGHA</title>
+
+<style>
+:root {
+    --primary:#2563eb;
+    --dark:#172554;
+    --background:#f1f5f9;
+    --border:#e2e8f0;
+    --text:#172033;
+    --muted:#64748b;
+    --success:#15803d;
+    --danger:#dc2626;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--background);color:var(--text)}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:7px;padding:11px 16px;background:var(--primary);color:white}
+button:hover{opacity:.9}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#475569}
+.danger{background:var(--danger)}
+.hidden{display:none!important}
+
+.header{
+    background:var(--dark);color:white;padding:17px 4%;
+    display:flex;justify-content:space-between;align-items:center;gap:15px
+}
+.header h2{margin:0;font-size:20px}
+.header p{margin:5px 0 0;color:#cbd5e1;font-size:13px}
+.timer{background:#1e40af;padding:12px 18px;border-radius:8px;font-size:20px;font-weight:bold;min-width:115px;text-align:center}
+.timer.warning{background:#b91c1c}
+
+.container{max-width:1250px;margin:25px auto;padding:0 18px}
+.card{background:white;padding:23px;border:1px solid var(--border);border-radius:12px;margin-bottom:18px}
+.muted{color:var(--muted);font-size:14px}
+label{display:block;font-weight:bold;margin-bottom:7px}
+input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;margin-bottom:17px}
+input:focus,textarea:focus{outline:2px solid #93c5fd;border-color:var(--primary)}
+
+.start-card{max-width:650px;margin:45px auto}
+.start-card h1{color:var(--dark)}
+.instructions{background:#eff6ff;border-left:4px solid var(--primary);padding:15px;margin:20px 0;line-height:1.7;font-size:14px}
+
+.exam-layout{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:start}
+.sidebar{position:sticky;top:15px}
+.question-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}
+.question-number{background:#e2e8f0;color:#334155;padding:12px 5px;border-radius:7px;font-weight:bold}
+.question-number.active{background:var(--primary);color:white}
+.question-number.answered{background:#dcfce7;color:#166534}
+.question-number.active.answered{background:var(--primary);color:white}
+.progress{height:9px;background:#e2e8f0;border-radius:10px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:var(--success);transition:width .2s}
+.question-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.question-title{font-size:23px;margin:18px 0 12px}
+.question-description{line-height:1.7;white-space:pre-line}
+.example{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:14px;margin:15px 0;line-height:1.7}
+.example pre{white-space:pre-wrap;margin:5px 0;font-family:Consolas,monospace}
+
+.editor-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:#1e293b;color:white;padding:12px 15px;border-radius:8px 8px 0 0}
+textarea{width:100%;min-height:340px;resize:vertical;padding:17px;background:#0f172a;color:#e2e8f0;border:0;border-radius:0 0 8px 8px;font-family:Consolas,monospace;font-size:14px;line-height:1.6;tab-size:4}
+textarea::placeholder{color:#94a3b8}
+.editor-note{color:var(--muted);font-size:12px;margin-top:8px}
+.exam-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px}
+.violation-box{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;padding:12px;border-radius:8px;font-size:13px;margin-top:15px}
+
+.result-card{max-width:800px;margin:40px auto}
+.result-success{color:var(--success)}
+.result-item{padding:14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.status-message{padding:15px;border-radius:8px;background:#dcfce7;color:#166534;margin-top:20px;line-height:1.6}
+.error-message{background:#fee2e2;color:#991b1b;padding:12px;border-radius:8px;margin-top:15px}
+
+@media(max-width:800px){
+    .exam-layout{grid-template-columns:1fr}
+    .sidebar{position:static}
+}
+@media(max-width:500px){
+    .header{padding:14px}
+    .header h2{font-size:16px}
+    .timer{font-size:16px;min-width:95px}
+    .card{padding:15px}
+    textarea{min-height:280px}
+}
+</style>
+</head>
+
+<body>
+
+<section id="startPage">
+<header class="header">
+    <div>
+        <h2>Python Coding Examination</h2>
+        <p>Technical Assessment | Python Programming</p>
+    </div>
+    <div>MEGHA GROUP</div>
+</header>
+
+<div class="container">
+<div class="card start-card">
+    <h1>Welcome to the Examination</h1>
+    <p class="muted">Read the instructions carefully before starting.</p>
+
+    <form id="studentForm">
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" placeholder="Enter your full name" maxlength="100" required>
+
+        <label for="studentId">Student ID / Roll Number</label>
+        <input type="text" id="studentId" placeholder="Enter your roll number" maxlength="50" required>
+
+        <div class="instructions">
+            <strong>Examination Instructions</strong>
+            <ul>
+                <li>Duration: 60 minutes.</li>
+                <li>Total questions: 3.</li>
+                <li>Maximum marks: 30.</li>
+                <li>Each question carries 10 marks.</li>
+                <li>Write complete Python programs in the editor.</li>
+                <li>Use question navigation to move between questions.</li>
+                <li>Your draft is saved in this browser.</li>
+                <li>Tab/window changes are recorded.</li>
+                <li>Submit before the timer reaches zero.</li>
+                <li>Python code execution is not enabled in this version.</li>
+                <li>Faculty will evaluate your submitted source code.</li>
+            </ul>
+        </div>
+
+        <button type="submit" style="width:100%">Start Examination</button>
+    </form>
+</div>
+</div>
+</section>
+
+<section id="examPage" class="hidden">
+<header class="header">
+    <div>
+        <h2>Python Coding Examination</h2>
+        <p id="studentDisplay">Student</p>
+    </div>
+    <div>
+        <div class="timer" id="timer">60:00</div>
+        <small>Time Remaining</small>
+    </div>
+</header>
+
+<main class="container">
+<div class="exam-layout">
+
+<aside class="card sidebar">
+    <h3>Question Navigation</h3>
+    <p class="muted">Green = Code entered | Blue = Current question</p>
+    <div class="question-grid" id="questionGrid"></div>
+
+    <p><strong>Progress</strong><span id="progressText" style="float:right">0 / 3</span></p>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+    <div class="violation-box">
+        <strong>Exam Monitoring</strong>
+        <p>Tab / window changes: <strong id="violationCount">0</strong></p>
+        <p id="monitorMessage">Monitoring active.</p>
+    </div>
+
+    <button class="secondary" onclick="enterFullscreen()" style="width:100%;margin-top:15px">Enter Full Screen</button>
+    <button class="danger" id="submitButton" onclick="confirmSubmit()" style="width:100%;margin-top:10px">Submit Examination</button>
+</aside>
+
+<section class="card">
+    <div class="question-meta">
+        <span id="questionCounter">Question 1 of 3</span>
+        <span id="questionMarks">10 Marks</span>
+    </div>
+
+    <h2 class="question-title" id="questionTitle"></h2>
+    <div class="question-description" id="questionDescription"></div>
+    <div class="example" id="questionExample"></div>
+
+    <div style="margin-top:22px">
+        <div class="editor-header">
+            <strong>Python Code Editor</strong>
+            <span>Language: Python 3</span>
+        </div>
+        <textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Write your Python program here..."></textarea>
+        <div class="editor-note">Write your complete Python source code. Your code is automatically saved in this browser.</div>
+    </div>
+
+    <div class="exam-actions">
+        <button class="secondary" id="previousButton" onclick="previousQuestion()">Previous</button>
+        <button id="nextButton" onclick="nextQuestion()">Save & Next</button>
+    </div>
+    <p class="muted" id="saveStatus">Draft saved locally.</p>
+</section>
+
+</div>
+</main>
+</section>
+
+<section id="resultPage" class="hidden">
+<header class="header">
+    <div>
+        <h2>Examination Submitted</h2>
+        <p>Python Coding Examination</p>
+    </div>
+</header>
+<main class="container">
+<div class="card result-card">
+    <h1 class="result-success" id="resultHeading">Submission Successful!</h1>
+    <p id="resultDescription">Your examination has been received.</p>
+    <div id="resultSummary"></div>
+    <div id="resultStatus" class="status-message">Your examination was saved successfully.</div>
+    <div id="retryArea" class="hidden">
+        <div class="error-message" id="errorMessage"></div>
+        <button class="danger" id="retryButton" onclick="retrySubmission()" style="width:100%;margin-top:15px">Retry Submission</button>
+    </div>
+</div>
+</main>
+</section>
+
+<script>
+const API_URL = "https://megha-exam-api.theceoakhil.workers.dev";
+const EXAM_DURATION_MINUTES = 60;
+const TOTAL_MARKS = 30;
+const QUESTION_MARKS = 10;
+
+const questions = [
+{
+    id:"PY001",
+    title:"Check Whether a Number is Prime",
+    description:`Write a Python program to check whether a given number is a Prime Number.
+
+Requirements:
+1. Read an integer from the user.
+2. Check whether the number is prime.
+3. A prime number is greater than 1 and has exactly two factors.
+4. Display "Prime" or "Not Prime".
+5. Handle negative numbers, 0 and 1 correctly.`,
+    example:`Input:
+17
+
+Output:
+Prime
+
+Input:
+12
+
+Output:
+Not Prime`
+},
+{
+    id:"PY002",
+    title:"Reverse a Given Number",
+    description:`Write a Python program to reverse the digits of a given integer.
+
+Requirements:
+1. Read an integer from the user.
+2. Reverse its digits using a loop.
+3. Display the reversed number.
+4. Handle numbers ending in zero.
+5. Preserve the negative sign for negative inputs.`,
+    example:`Input:
+12345
+
+Output:
+54321
+
+Input:
+1200
+
+Output:
+21`
+},
+{
+    id:"PY003",
+    title:"Find the Second Largest Distinct Element",
+    description:`Write a Python program to find the second largest distinct element in a list.
+
+Requirements:
+1. Read the number of elements.
+2. Read the list elements.
+3. Find the second largest DISTINCT element.
+4. Do not use the sort() or sorted() functions.
+5. Handle duplicate values.
+6. Display an appropriate message if a second largest element does not exist.`,
+    example:`Input:
+6
+10 20 5 8 20 15
+
+Output:
+Second Largest: 15
+
+Input:
+4
+10 10 10 10
+
+Output:
+Second largest element does not exist.`
+}
+];
+
+let student={name:"",id:""};
+let currentQuestion=0;
+let answers={};
+let violations=0;
+let remainingSeconds=EXAM_DURATION_MINUTES*60;
+let timerInterval=null;
+let examStarted=false;
+let examSubmitted=false;
+let submissionInProgress=false;
+let finalResult=null;
+let storageKey="";
+let pendingPayload=null;
+
+const startPage=document.getElementById("startPage");
+const examPage=document.getElementById("examPage");
+const resultPage=document.getElementById("resultPage");
+const codeEditor=document.getElementById("codeEditor");
+
+document.getElementById("studentForm").addEventListener("submit",function(event){
+    event.preventDefault();
+    if(examStarted||examSubmitted)return;
+
+    student.name=document.getElementById("studentName").value.trim();
+    student.id=document.getElementById("studentId").value.trim();
+
+    if(!student.name||!student.id){
+        alert("Please enter your name and student ID.");
+        return;
+    }
+
+    storageKey="megha_python_exam_"+student.id.replace(/[^a-z0-9_-]/gi,"_");
+    const existingDraft=localStorage.getItem(storageKey);
+
+    if(existingDraft){
+        let saved;
+        try{saved=JSON.parse(existingDraft)}catch(error){saved=null}
+
+        if(saved&&saved.submitted){
+            alert("A submission already exists in this browser for this student ID. Please contact your faculty.");
+            return;
+        }
+
+        if(saved&&saved.answers){
+            const resume=confirm("A saved exam draft was found. Do you want to resume it?");
+            if(resume){
+                answers=saved.answers||{};
+                currentQuestion=Math.min(Math.max(Number(saved.currentQuestion)||0,0),questions.length-1);
+                violations=Number(saved.violations)||0;
+                remainingSeconds=Math.max(0,Math.min(EXAM_DURATION_MINUTES*60,Number(saved.remainingSeconds)||EXAM_DURATION_MINUTES*60));
+            }else{
+                localStorage.removeItem(storageKey);
+                answers={};
+                currentQuestion=0;
+                violations=0;
+                remainingSeconds=EXAM_DURATION_MINUTES*60;
+            }
+        }
+    }
+
+    if(remainingSeconds<=0){
+        alert("The saved exam time has expired.");
+        return;
+    }
+
+    examStarted=true;
+    startPage.classList.add("hidden");
+    examPage.classList.remove("hidden");
+    document.getElementById("studentDisplay").textContent=student.name+" | "+student.id;
+
+    renderQuestion();
+    renderNavigation();
+    updateViolations();
+    saveDraft();
+    startTimer();
+});
+
+function renderQuestion(){
+    const question=questions[currentQuestion];
+    document.getElementById("questionCounter").textContent=`Question ${currentQuestion+1} of ${questions.length}`;
+    document.getElementById("questionMarks").textContent=QUESTION_MARKS+" Marks";
+    document.getElementById("questionTitle").textContent=question.title;
+    document.getElementById("questionDescription").textContent=question.description;
+    document.getElementById("questionExample").innerHTML="<strong>Sample Input / Output</strong><pre>"+escapeHTML(question.example)+"</pre>";
+    codeEditor.value=answers[question.id]||"";
+    document.getElementById("previousButton").disabled=currentQuestion===0;
+    document.getElementById("nextButton").textContent=currentQuestion===questions.length-1?"Save Answer":"Save & Next";
+    renderNavigation();
+}
+
+function renderNavigation(){
+    const grid=document.getElementById("questionGrid");
+    grid.innerHTML="";
+
+    questions.forEach((question,index)=>{
+        const button=document.createElement("button");
+        button.className="question-number";
+        if(index===currentQuestion)button.classList.add("active");
+        if((answers[question.id]||"").trim().length>0)button.classList.add("answered");
+        button.textContent=index+1;
+
+        button.onclick=function(){
+            saveCurrentAnswer();
+            currentQuestion=index;
+            renderQuestion();
+            saveDraft();
+        };
+        grid.appendChild(button);
+    });
+    updateProgress();
+}
+
+function saveCurrentAnswer(){
+    if(!examStarted||examSubmitted)return;
+    answers[questions[currentQuestion].id]=codeEditor.value;
+    updateProgress();
+    saveDraft();
+    document.getElementById("saveStatus").textContent="Draft saved locally at "+new Date().toLocaleTimeString();
+}
+
+function previousQuestion(){
+    if(currentQuestion<=0)return;
+    saveCurrentAnswer();
+    currentQuestion--;
+    renderQuestion();
+}
+
+function nextQuestion(){
+    saveCurrentAnswer();
+    if(currentQuestion<questions.length-1){
+        currentQuestion++;
+        renderQuestion();
+    }else{
+        alert("You have reached the last question. Review your answers or submit the examination.");
+    }
+}
+
+function updateProgress(){
+    const answered=questions.filter(q=>(answers[q.id]||"").trim().length>0).length;
+    document.getElementById("progressText").textContent=answered+" / "+questions.length;
+    document.getElementById("progressBar").style.width=(answered/questions.length*100)+"%";
+}
+
+codeEditor.addEventListener("input",function(){
+    saveCurrentAnswer();
+    renderNavigation();
+});
+
+function saveDraft(){
+    if(!storageKey||examSubmitted)return;
+    const draft={student,answers,currentQuestion,violations,remainingSeconds,submitted:false};
+    try{localStorage.setItem(storageKey,JSON.stringify(draft))}
+    catch(error){console.warn("Draft could not be saved:",error)}
+}
+
+function startTimer(){
+    updateTimerDisplay();
+    timerInterval=setInterval(function(){
+        if(examSubmitted||!examStarted)return;
+        remainingSeconds--;
+        updateTimerDisplay();
+        saveDraft();
+        if(remainingSeconds<=0){
+            clearInterval(timerInterval);
+            alert("Your examination time has expired. Submitting your answers.");
+            submitExam(true);
+        }
+    },1000);
+}
+
+function updateTimerDisplay(){
+    const minutes=Math.floor(remainingSeconds/60);
+    const seconds=remainingSeconds%60;
+    const timer=document.getElementById("timer");
+    timer.textContent=String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+    if(remainingSeconds<=300)timer.classList.add("warning");
+}
+
+document.addEventListener("visibilitychange",function(){
+    if(examStarted&&!examSubmitted&&document.hidden)recordViolation("Browser tab or window changed.");
+});
+
+window.addEventListener("blur",function(){
+    if(examStarted&&!examSubmitted)recordViolation("Exam window lost focus.");
+});
+
+function recordViolation(message){
+    violations++;
+    updateViolations();
+    saveDraft();
+    document.getElementById("monitorMessage").textContent=message;
+}
+
+function updateViolations(){
+    document.getElementById("violationCount").textContent=violations;
+}
+
+async function enterFullscreen(){
+    try{
+        if(!document.fullscreenElement)await document.documentElement.requestFullscreen();
+    }catch(error){
+        alert("Full-screen mode is not supported or was blocked by the browser.");
+    }
+}
+
+function confirmSubmit(){
+    if(examSubmitted||submissionInProgress)return;
+    saveCurrentAnswer();
+    const attempted=questions.filter(q=>(answers[q.id]||"").trim().length>0).length;
+    const confirmation=confirm("Are you sure you want to submit your examination?\n\nAttempted: "+attempted+" / "+questions.length+"\nUnattempted: "+(questions.length-attempted));
+    if(confirmation)submitExam(false);
+}
+
+function prepareSubmission(automatic){
+    const attemptedQuestions=questions.filter(q=>(answers[q.id]||"").trim().length>0).length;
+    const answerList=questions.map(q=>({
+        questionId:q.id,
+        title:q.title,
+        sourceCode:answers[q.id]||"",
+        demoMarks:0,
+        maximumMarks:QUESTION_MARKS,
+        testsPassed:0,
+        totalTests:0
+    }));
+
+    return {
+        schemaVersion:1,
+        examName:"Python Coding Examination",
+        language:"Python",
+        studentName:student.name,
+        studentId:student.id,
+        submittedAt:new Date().toISOString(),
+        totalMarks:0,
+        maximumMarks:TOTAL_MARKS,
+        attemptedQuestions,
+        violations,
+        automaticSubmission:automatic,
+        timeAllowedMinutes:EXAM_DURATION_MINUTES,
+        timeRemainingSeconds:remainingSeconds,
+        answers:answerList
+    };
+}
+
+async function submitExam(automatic){
+    if(examSubmitted||submissionInProgress)return;
+    saveCurrentAnswer();
+
+    submissionInProgress=true;
+    const submitButton=document.getElementById("submitButton");
+    submitButton.disabled=true;
+    submitButton.textContent="Submitting...";
+    clearInterval(timerInterval);
+
+    pendingPayload=prepareSubmission(automatic);
+    examStarted=false;
+    codeEditor.disabled=true;
+    document.getElementById("monitorMessage").textContent="Uploading examination to faculty repository...";
+
+    try{
+        const response=await fetch(API_URL,{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(pendingPayload)
+        });
+
+        let result;
+        try{result=await response.json()}
+        catch(error){throw new Error("The server returned an invalid response.")}
+
+        if(!response.ok||!result.success)throw new Error(result.message||"GitHub submission failed.");
+
+        examSubmitted=true;
+        submissionInProgress=false;
+        finalResult={
+            ...pendingPayload,
+            submissionId:result.submissionId,
+            filePath:result.filePath,
+            serverReceivedAt:new Date().toISOString(),
+            submissionStatus:"RECEIVED"
+        };
+
+        try{
+            localStorage.setItem(storageKey,JSON.stringify({submitted:true,result:finalResult}));
+        }catch(error){console.warn("Local submission state could not be saved.",error)}
+
+        if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+        examPage.classList.add("hidden");
+        resultPage.classList.remove("hidden");
+        showResultSummary();
+    }catch(error){
+        console.error("Submission failed:",error);
+        submissionInProgress=false;
+        examStarted=false;
+        submitButton.disabled=false;
+        submitButton.textContent="Retry Submission";
+        document.getElementById("resultHeading").textContent="Submission Failed";
+        document.getElementById("resultHeading").className="";
+        document.getElementById("resultDescription").textContent="Your examination has not yet been confirmed by the faculty repository.";
+        document.getElementById("resultStatus").classList.add("hidden");
+        document.getElementById("retryArea").classList.remove("hidden");
+        document.getElementById("errorMessage").textContent=error.message;
+        resultPage.classList.remove("hidden");
+        examPage.classList.add("hidden");
+    }
+}
+
+async function retrySubmission(){
+    if(examSubmitted||submissionInProgress)return;
+    if(!pendingPayload){
+        alert("No pending submission was found.");
+        return;
+    }
+
+    submissionInProgress=true;
+    const retryButton=document.getElementById("retryButton");
+    retryButton.disabled=true;
+    retryButton.textContent="Retrying...";
+
+    try{
+        const response=await fetch(API_URL,{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(pendingPayload)
+        });
+
+        const result=await response.json();
+        if(!response.ok||!result.success)throw new Error(result.message||"Submission failed again.");
+
+        examSubmitted=true;
+        submissionInProgress=false;
+        finalResult={
+            ...pendingPayload,
+            submissionId:result.submissionId,
+            filePath:result.filePath,
+            serverReceivedAt:new Date().toISOString(),
+            submissionStatus:"RECEIVED"
+        };
+
+        try{
+            localStorage.setItem(storageKey,JSON.stringify({submitted:true,result:finalResult}));
+        }catch(error){console.warn(error)}
+
+        showResultSummary();
+    }catch(error){
+        submissionInProgress=false;
+        retryButton.disabled=false;
+        retryButton.textContent="Retry Submission";
+        document.getElementById("errorMessage").textContent=error.message;
+    }
+}
+
+function showResultSummary(){
+    const summary=document.getElementById("resultSummary");
+    const attempted=finalResult.attemptedQuestions;
+    const unanswered=questions.length-attempted;
+
+    document.getElementById("resultHeading").textContent="Submission Successful!";
+    document.getElementById("resultHeading").className="result-success";
+    document.getElementById("resultDescription").textContent="Your examination has been received by the faculty repository.";
+    document.getElementById("resultStatus").classList.remove("hidden");
+    document.getElementById("resultStatus").textContent="Your Python source code and examination details have been saved successfully.";
+    document.getElementById("retryArea").classList.add("hidden");
+
+    summary.innerHTML=`
+        <div class="result-item"><strong>Student Name</strong><span>${escapeHTML(finalResult.studentName)}</span></div>
+        <div class="result-item"><strong>Student ID</strong><span>${escapeHTML(finalResult.studentId)}</span></div>
+        <div class="result-item"><strong>Attempted Questions</strong><span>${attempted} / ${questions.length}</span></div>
+        <div class="result-item"><strong>Unattempted Questions</strong><span>${unanswered}</span></div>
+        <div class="result-item"><strong>Maximum Marks</strong><span>${TOTAL_MARKS}</span></div>
+        <div class="result-item"><strong>Recorded Violations</strong><span>${finalResult.violations}</span></div>
+        <div class="result-item"><strong>Submission Type</strong><span>${finalResult.automaticSubmission?"Automatic":"Manual"}</span></div>
+        <div class="result-item"><strong>Submission ID</strong><span>${escapeHTML(finalResult.submissionId)}</span></div>
+        <div class="result-item"><strong>Submitted At</strong><span>${new Date(finalResult.submittedAt).toLocaleString()}</span></div>
+    `;
+}
+
+function escapeHTML(value){
+    return String(value??"").replace(/[&<>"']/g,char=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    })[char]);
+}
+</script>
+</body>
+</html>
+```
