@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIETW | Examinations</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f5f7fb;
+    color: #17243d;
+}
+
+header {
+    height: 75px;
+    background: #fff;
+    border-bottom: 1px solid #e8edf4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 43px;
+    height: 43px;
+    background: #142c53;
+    color: white;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font: 800 25px Outfit;
+}
+
+.brand h2 {
+    font: 800 22px Outfit;
+    color: #142c53;
+}
+
+.brand p {
+    font-size: 9px;
+    color: #8490a3;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+}
+
+.header-label {
+    color: #64728a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+main {
+    max-width: 1120px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.heading .tag {
+    color: #3264d5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.heading h1 {
+    font: 700 37px Outfit;
+    margin: 12px 0;
+    color: #142c53;
+}
+
+.heading p {
+    color: #8490a3;
+    font-size: 14px;
+}
+
+.exam-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.exam-card {
+    background: white;
+    border: 1px solid #e6ebf3;
+    border-radius: 12px;
+    padding: 25px;
+    transition: .25s ease;
+    position: relative;
+}
+
+.exam-card:hover {
+    transform: translateY(-5px);
+    border-color: #b9ccf6;
+    box-shadow: 0 12px 30px rgba(24, 55, 105, .08);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.exam-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+    background: #edf3ff;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.card-number {
+    color: #a3adbd;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.exam-card h3 {
+    font: 700 19px Outfit;
+    margin-top: 24px;
+    color: #192e50;
+}
+
+.exam-card p {
+    color: #8792a5;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.exam-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 17px;
+    border-top: 1px solid #edf0f5;
+    color: #2859ca;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.exam-link span {
+    font-size: 18px;
+    transition: .2s;
+}
+
+.exam-card:hover .exam-link span {
+    transform: translateX(5px);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #e8edf4;
+    color: #8994a5;
+    font-size: 11px;
+    background: white;
+}
+
+@media(max-width: 800px) {
+    .exam-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 520px) {
+    header { padding: 0 5%; }
+    .header-label { display: none; }
+    main { padding: 45px 17px; }
+    .heading h1 { font-size: 29px; }
+    .exam-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <div class="logo">M</div>
+        <div>
+            <h2>MIETW</h2>
+            <p>EXAMINATION PORTAL</p>
+        </div>
+    </div>
+
+    <div class="header-label">
+        DIGITAL EXAMINATION SYSTEM
+    </div>
+</header>
+
+<main>
+
+    <div class="heading">
+        <span class="tag">MIETW EXAMINATION CENTER</span>
+        <h1>Examination Portal</h1>
+        <p>Select your examination to continue.</p>
+    </div>
+
+    <div class="exam-grid">
+
+        <a href="java.html" class="exam-card">
+            <div class="card-top">
+                <div class="exam-icon">☕</div>
+                <span class="card-number">01</span>
+            </div>
+            <h3>Java Programming</h3>
+            <p>Java coding and programming assessment.</p>
+            <div class="exam-link">
+                Start Examination <span>→</span>
+            </div>
+        </a>
+
+        <a href="python.html" class="exam-card">
+            <div class="card-top">
+                <div class="exam-icon">🐍</div>
+                <span class="card-number">02</span>
+            </div>
+            <h3>Python Programming</h3>
+            <p>Python programming and problem-solving assessment.</p>
+            <div class="exam-link">
+                Start Examination <span>→</span>
+            </div>
+        </a>
+
+        <a href="sql.html" class="exam-card">
+            <div class="card-top">
+                <div class="exam-icon">🗄️</div>
+                <span class="card-number">03</span>
+            </div>
+            <h3>SQL & Database</h3>
+            <p>SQL queries and database practical assessment.</p>
+            <div class="exam-link">
+                Start Examination <span>→</span>
+            </div>
+        </a>
+
+        <a href="html.html" class="exam-card">
+            <div class="card-top">
+                <div class="exam-icon">🌐</div>
+                <span class="card-number">04</span>
+            </div>
+            <h3>HTML & CSS</h3>
+            <p>Web development and frontend assessment.</p>
+            <div class="exam-link">
+                Start Examination <span>→</span>
+            </div>
+        </a>
+
+        <a href="javascript.html" class="exam-card">
+            <div class="card-top">
+                <div class="exam-icon">⚡</div>
+                <span class="card-number">05</span>
+            </div>
+            <h3>JavaScript</h3>
+            <p>JavaScript programming and logic assessment.</p>
+            <div class="exam-link">
+                Start Examination <span>→</span>
+            </div>
+        </a>
+
+        <a href="dsa.html" class="exam-card">
+            <div class="card-top">
+                <div class="exam-icon">🧩</div>
+                <span class="card-number">06</span>
+            </div>
+            <h3>Data Structures & Algorithms</h3>
+            <p>Data structures and coding problem assessment.</p>
+            <div class="exam-link">
+                Start Examination <span>→</span>
+            </div>
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 MIETW | Examination Portal
+</footer>
+
+</body>
+</html>
