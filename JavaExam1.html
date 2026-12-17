@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -400,7 +399,7 @@ textarea::placeholder {
             <h2>Java Coding Examination</h2>
             <p>Technical Assessment | Skill Cluster 1</p>
         </div>
-        <div>MEGHA GROUP</div>
+        <div>MIETW</div>
     </header>
 
     <div class="container">
@@ -425,7 +424,7 @@ textarea::placeholder {
                     required
                 >
 
-                <label for="studentId">Student ID / Roll Number</label>
+                <label for="studentId">Hall Ticket Number</label>
 
                 <input
                     type="text"
@@ -441,13 +440,13 @@ textarea::placeholder {
 
                     <ul>
                         <li>Duration: 60 minutes.</li>
-                        <li>Total questions: 5.</li>
-                        <li>Maximum marks: 50.</li>
-                        <li>Each question carries 10 marks.</li>
+                        <li>Total questions: 3.</li>
+                        <li>Maximum marks: 45.</li>
+                        <li>Questions carry 10, 15 and 20 marks.</li>
                         <li>Write Java code in the provided editor.</li>
                         <li>Use question navigation to move between questions.</li>
                         <li>Your draft is saved in this browser.</li>
-                        <li>Tab/window changes are recorded.</li>
+                        <li>Fullscreen is mandatory. Tab/window changes and clipboard attempts are recorded. One submission per hall ticket per IST day in this browser.</li>
                         <li>Submit before the timer reaches zero.</li>
                         <li>After submission, results are sent to the faculty repository.</li>
                     </ul>
@@ -505,7 +504,7 @@ textarea::placeholder {
 
                 <p>
                     <strong>Progress</strong>
-                    <span id="progressText" style="float:right">0 / 5</span>
+                    <span id="progressText" style="float:right">0 / 3</span>
                 </p>
 
                 <div class="progress">
@@ -551,7 +550,7 @@ textarea::placeholder {
 
                 <div class="question-meta">
 
-                    <span id="questionCounter">Question 1 of 5</span>
+                    <span id="questionCounter">Question 1 of 3</span>
 
                     <span id="questionMarks">10 Marks</span>
 
@@ -673,6 +672,7 @@ textarea::placeholder {
 </section>
 
 
+<div id="lockOverlay" class="hidden" style="position:fixed;inset:0;z-index:999;background:#172554;color:white;display:grid;place-content:center;text-align:center;padding:24px"><h2>Examination locked</h2><p>Return to the examination in fullscreen. The timer continues.</p><button onclick="enterFullscreen().then(monitorFocus)">Resume fullscreen</button></div>
 <script>
 
 /* =========================================
@@ -684,155 +684,91 @@ const API_URL =
 
 const EXAM_DURATION_MINUTES = 60;
 
-const TOTAL_MARKS = 50;
+const TOTAL_MARKS = 45;
 
-const QUESTION_MARKS = 10;
+
 
 
 /* =========================================
    QUESTIONS
 ========================================= */
 
-const questions = [
-
-    {
-        id: "JAVA001",
-
-        title: "Second Largest Distinct Element",
-
-        description:
-`Write a Java program to find the second largest distinct element in an integer array.
+const questions=[
+{id:'JAVA001',title:'Student Result Management',difficulty:'Simple',marks:10,time:15,concepts:'Classes, Objects, Constructors, Methods',statement:`Create a Java class named Student with the following attributes:
+• int studentId
+• String studentName
+• int marks1, marks2, marks3
 
 Requirements:
-1. Read the array elements.
-2. Find the second largest distinct element.
-3. Do not sort the array.
-4. Handle arrays that do not contain a second distinct largest element.`,
+1. Create a parameterized constructor to initialize student details.
+2. Implement calculateTotal() to return the total marks.
+3. Implement calculateAverage() to return the average as a double.
+4. Implement displayResult() to display student details, total, average and result.
+5. A student passes only if all three subject marks are at least 35.
+6. Create a Student object in main() and demonstrate the methods.
+7. Assume marks are integers from 0 to 100.`,sample:`Sample data:
+101 Rahul 80 75 85
 
-        example:
-`Input:
-5
-10 20 5 8 20
-
-Output:
-10
-
-Explanation:
-The largest element is 20.
-The second largest distinct element is 10.`
-    },
-
-    {
-        id: "JAVA002",
-
-        title: "Matrix Diagonal Sum",
-
-        description:
-`Write a Java program to calculate the sum of the primary and secondary diagonals of a square matrix.
+Expected output:
+Student ID: 101
+Student Name: Rahul
+Total Marks: 240
+Average: 80.0
+Result: PASS`},
+{id:'JAVA002',title:'Employee Salary Management',difficulty:'Moderate',marks:15,time:20,concepts:'Inheritance, Method Overriding, Runtime Polymorphism',statement:`Create a parent class Employee containing employeeId, employeeName and basicSalary.
 
 Requirements:
-1. Read an N x N matrix.
-2. Calculate the primary diagonal sum.
-3. Calculate the secondary diagonal sum.
-4. If both diagonals overlap at the center, count the center element only once in the combined sum.`,
+1. Create a parameterized constructor in Employee.
+2. Create two subclasses: Developer and Manager.
+3. Use super() to initialize inherited properties.
+4. Override calculateSalary() in both subclasses.
+5. Developer receives a 20% allowance on basic salary.
+6. Manager receives a 30% allowance plus a bonus of 10000.
+7. Use Employee references to demonstrate runtime polymorphism.
+8. Display employee details and final salary.`,sample:`Sample data:
+Developer: 101 Rahul 30000
+Manager: 102 Priya 50000
 
-        example:
-`Input:
-3
-1 2 3
-4 5 6
-7 8 9
+Expected output:
+Developer Details
+Employee ID: 101
+Name: Rahul
+Basic Salary: 30000
+Final Salary: 36000
 
-Output:
-Primary Diagonal Sum: 15
-Secondary Diagonal Sum: 15
-Combined Sum: 25`
-    },
-
-    {
-        id: "JAVA003",
-
-        title: "First Non-Repeating Character",
-
-        description:
-`Write a Java program to find the first non-repeating character in a given string.
-
-Requirements:
-1. Read a string.
-2. Find the first character that occurs only once.
-3. Consider character positions from left to right.
-4. Display an appropriate message if every character repeats.`,
-
-        example:
-`Input:
-swiss
-
-Output:
-w
-
-Explanation:
-The first non-repeating character is 'w'.`
-    },
-
-    {
-        id: "JAVA004",
-
-        title: "Rotate Array by K Positions",
-
-        description:
-`Write a Java program to rotate an integer array to the right by K positions.
+Manager Details
+Employee ID: 102
+Name: Priya
+Basic Salary: 50000
+Final Salary: 75000`},
+{id:'JAVA003',title:'Online Payment Processing System',difficulty:'Advanced',marks:20,time:25,concepts:'Abstraction, Interfaces, Inheritance, Polymorphism',statement:`Design an online payment system using Java classes and interfaces.
 
 Requirements:
-1. Read the array size.
-2. Read array elements.
-3. Read the value of K.
-4. Rotate the array to the right.
-5. Handle K values greater than the array size.`,
+1. Create an interface Payment with processPayment(double amount) and displayTransactionDetails().
+2. Create an abstract class PaymentDetails with transactionId, customerName, a parameterized constructor and an abstract double calculateTransactionFee() method.
+3. Create CreditCardPayment and UPIPayment classes. Both must extend PaymentDetails and implement Payment.
+4. Credit card transaction fee: 2% of payment amount.
+5. UPI transaction fee: 0.5% of payment amount.
+6. Calculate the final amount including the transaction fee.
+7. Use interface or parent class references to demonstrate runtime polymorphism.
+8. Display complete transaction details.`,sample:`Sample data:
+Credit Card: 1001 Rahul 10000
+UPI: 1002 Priya 10000
 
-        example:
-`Input:
-5
-1 2 3 4 5
-2
+Expected output:
+CREDIT CARD PAYMENT
+Transaction ID: 1001
+Customer: Rahul
+Payment Amount: 10000
+Transaction Fee: 200
+Final Amount: 10200
 
-Output:
-4 5 1 2 3
-
-Explanation:
-The array is rotated two positions to the right.`
-    },
-
-    {
-        id: "JAVA005",
-
-        title: "Balanced Parentheses",
-
-        description:
-`Write a Java program to check whether an expression contains balanced parentheses.
-
-Consider the following brackets:
-(), {}, []
-
-Requirements:
-1. Read an expression.
-2. Check whether opening and closing brackets match.
-3. Use a Stack or equivalent data structure.
-4. Display whether the expression is balanced.`,
-
-        example:
-`Input:
-{[()]}
-
-Output:
-Balanced
-
-Input:
-{[(])}
-
-Output:
-Not Balanced`
-    }
-
+UPI PAYMENT
+Transaction ID: 1002
+Customer: Priya
+Payment Amount: 10000
+Transaction Fee: 50
+Final Amount: 10050`}
 ];
 
 
@@ -867,6 +803,7 @@ let finalResult = null;
 let storageKey = "";
 
 let pendingPayload = null;
+let deadline=0; let away=false;
 
 
 /* =========================================
@@ -888,7 +825,7 @@ const codeEditor = document.getElementById("codeEditor");
 
 document.getElementById("studentForm").addEventListener(
     "submit",
-    function(event) {
+    async function(event) {
 
         event.preventDefault();
 
@@ -900,91 +837,25 @@ document.getElementById("studentForm").addEventListener(
 
         student.id = document
             .getElementById("studentId")
-            .value.trim();
+            .value.trim().toUpperCase();
 
-        if (!student.name || !student.id) {
+        if (!student.name || !/^[A-Z0-9_-]{3,50}$/.test(student.id)) {
             alert("Please enter your name and student ID.");
             return;
         }
 
-        storageKey = "megha_java_exam_" +
-            student.id.replace(/[^a-z0-9_-]/gi, "_");
+        storageKey = "mietw_oop_daily_" + new Date(Date.now()+19800000).toISOString().slice(0,10) + "_" + student.id;
 
-        const existingDraft = localStorage.getItem(storageKey);
-
-        if (existingDraft) {
-
-            let saved;
-
-            try {
-                saved = JSON.parse(existingDraft);
-            } catch (error) {
-                saved = null;
-            }
-
-            if (saved && saved.submitted) {
-
-                alert(
-                    "A submission already exists in this browser for this student ID. Please contact your faculty."
-                );
-
-                return;
-            }
-
-            if (saved && saved.answers) {
-
-                const resume = confirm(
-                    "A saved exam draft was found. Do you want to resume it?"
-                );
-
-                if (resume) {
-
-                    answers = saved.answers || {};
-
-                    currentQuestion = Math.min(
-                        Math.max(Number(saved.currentQuestion) || 0, 0),
-                        questions.length - 1
-                    );
-
-                    violations = Number(saved.violations) || 0;
-
-                    remainingSeconds = Math.max(
-                        0,
-                        Math.min(
-                            EXAM_DURATION_MINUTES * 60,
-                            Number(saved.remainingSeconds) ||
-                            EXAM_DURATION_MINUTES * 60
-                        )
-                    );
-
-                } else {
-
-                    localStorage.removeItem(storageKey);
-
-                    answers = {};
-
-                    currentQuestion = 0;
-
-                    violations = 0;
-
-                    remainingSeconds =
-                        EXAM_DURATION_MINUTES * 60;
-
-                }
-
-            }
-
-        }
-
-        if (remainingSeconds <= 0) {
-
-            alert("The saved exam time has expired.");
-
-            return;
-
-        }
-
-        examStarted = true;
+let saved;
+try { saved = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch(e) { alert('Cannot access saved examination. Contact faculty.'); return; }
+if(saved?.submitted){ finalResult=saved.result; examSubmitted=true; startPage.classList.add('hidden'); resultPage.classList.remove('hidden'); showResultSummary(); return; }
+if(saved?.pendingPayload){ pendingPayload=saved.pendingPayload; startPage.classList.add('hidden'); resultPage.classList.remove('hidden'); showPending(); return; }
+try { await document.documentElement.requestFullscreen(); } catch(e){ alert('Fullscreen is required. Use a supported desktop browser.'); return; }
+if(saved){ answers=saved.answers||{}; currentQuestion=Math.max(0,Math.min(questions.length-1,saved.currentQuestion||0)); violations=saved.violations||0; }
+deadline=saved?.deadline||Date.now()+3600000;
+remainingSeconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+try { localStorage.setItem(storageKey,JSON.stringify({student,answers,currentQuestion,violations,deadline,submitted:false})); } catch(e){ alert('Enable browser storage before starting.'); document.exitFullscreen().catch(()=>{}); return; }
+examStarted = true;
 
         startPage.classList.add("hidden");
 
@@ -1002,6 +873,7 @@ document.getElementById("studentForm").addEventListener(
         saveDraft();
 
         startTimer();
+ monitorFocus();
 
     }
 );
@@ -1019,17 +891,17 @@ function renderQuestion() {
         `Question ${currentQuestion + 1} of ${questions.length}`;
 
     document.getElementById("questionMarks").textContent =
-        QUESTION_MARKS + " Marks";
+        question.marks + " Marks | " + question.difficulty + " | " + question.time + " min";
 
     document.getElementById("questionTitle").textContent =
         question.title;
 
     document.getElementById("questionDescription").textContent =
-        question.description;
+        question.statement;
 
     document.getElementById("questionExample").innerHTML =
         "<strong>Sample Input / Output</strong><pre>" +
-        escapeHTML(question.example) +
+        escapeHTML(question.sample) +
         "</pre>";
 
     codeEditor.value = answers[question.id] || "";
@@ -1096,7 +968,7 @@ function renderNavigation() {
 
 function saveCurrentAnswer() {
 
-    if (!examStarted || examSubmitted) return;
+    if (!examStarted || examSubmitted || Date.now()>=deadline) return;
 
     const question = questions[currentQuestion];
 
@@ -1107,7 +979,7 @@ function saveCurrentAnswer() {
     saveDraft();
 
     document.getElementById("saveStatus").textContent =
-        "Draft saved locally at " +
+        "Draft save attempted at " +
         new Date().toLocaleTimeString();
 
 }
@@ -1122,6 +994,7 @@ function previousQuestion() {
     currentQuestion--;
 
     renderQuestion();
+    saveDraft();
 
 }
 
@@ -1135,6 +1008,7 @@ function nextQuestion() {
         currentQuestion++;
 
         renderQuestion();
+        saveDraft();
 
     } else {
 
@@ -1201,6 +1075,7 @@ function saveDraft() {
         violations: violations,
 
         remainingSeconds: remainingSeconds,
+ deadline: deadline,
 
         submitted: false
 
@@ -1215,7 +1090,7 @@ function saveDraft() {
 
     } catch (error) {
 
-        console.warn("Draft could not be saved:", error);
+        document.getElementById("saveStatus").textContent="Local storage failed. Keep page open."; console.warn("Draft could not be saved:", error);
 
     }
 
@@ -1234,7 +1109,7 @@ function startTimer() {
 
         if (examSubmitted || !examStarted) return;
 
-        remainingSeconds--;
+        remainingSeconds = Math.max(0,Math.ceil((deadline-Date.now())/1000));
 
         updateTimerDisplay();
 
@@ -1244,9 +1119,7 @@ function startTimer() {
 
             clearInterval(timerInterval);
 
-            alert(
-                "Your examination time has expired. Submitting your answers."
-            );
+            
 
             submitExam(true);
 
@@ -1285,28 +1158,12 @@ function updateTimerDisplay() {
    EXAM MONITORING
 ========================================= */
 
-document.addEventListener("visibilitychange", function() {
-
-    if (!examStarted || examSubmitted) return;
-
-    if (document.hidden) {
-
-        recordViolation("Browser tab or window changed.");
-
-    }
-
-});
-
-
-window.addEventListener("blur", function() {
-
-    if (!examStarted || examSubmitted) return;
-
-    recordViolation("Exam window lost focus.");
-
-});
-
-
+function monitorFocus(){if(!examStarted||examSubmitted)return; const bad=document.hidden||!document.hasFocus()||!document.fullscreenElement; if(bad&&!away)recordViolation('Exam focus or fullscreen lost.'); away=bad; document.getElementById('lockOverlay').classList.toggle('hidden',!bad); examPage.inert=bad; codeEditor.readOnly=bad;}
+for(const event of ['visibilitychange','fullscreenchange'])document.addEventListener(event,monitorFocus);
+window.addEventListener('blur',monitorFocus);window.addEventListener('focus',monitorFocus);
+for(const event of ['copy','cut','paste','contextmenu','drop','dragover'])document.addEventListener(event,e=>{if(examStarted){e.preventDefault();if(event!=='dragover')recordViolation('Blocked '+event);}},true);
+document.addEventListener('beforeinput',e=>{if(examStarted&&(away||/Paste|Drop|Cut/.test(e.inputType||'')))e.preventDefault();},true);
+function showPending(){document.getElementById('resultHeading').textContent='Submission pending';document.getElementById('resultDescription').textContent='Answers saved locally. Ask faculty to check GitHub before retrying.';document.getElementById('resultStatus').classList.add('hidden');document.getElementById('retryArea').classList.remove('hidden');document.getElementById('errorMessage').textContent='Receipt not confirmed.';}
 function recordViolation(message) {
 
     violations++;
@@ -1407,7 +1264,7 @@ function prepareSubmission(automatic) {
 
         demoMarks: 0,
 
-        maximumMarks: QUESTION_MARKS,
+        maximumMarks: question.marks,
 
         testsPassed: 0,
 
@@ -1468,9 +1325,12 @@ async function submitExam(automatic) {
     // Stop the exam timer while the submission is being processed.
     clearInterval(timerInterval);
 
-    pendingPayload = prepareSubmission(automatic);
+    document.getElementById("lockOverlay").classList.add("hidden"); examPage.inert=false;
+pendingPayload = prepareSubmission(automatic);
+ try {localStorage.setItem(storageKey,JSON.stringify({pendingPayload,submitted:false}));} catch(e){document.getElementById("saveStatus").textContent="Local recovery failed; keep page open.";}
 
     examStarted = false;
+ document.getElementById("lockOverlay").classList.add("hidden"); examPage.inert=false;
 
     // Prevent further changes to answers during upload.
     codeEditor.disabled = true;
@@ -1813,23 +1673,7 @@ function showResultSummary() {
    HTML ESCAPE
 ========================================= */
 
-function escapeHTML(value) {
-
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-
-        "&": "&amp;",
-
-        "<": "&lt;",
-
-        ">": "&gt;",
-
-        '"': "&quot;",
-
-        "'": "&#039;"
-
-    })[char]);
-
-}
+function escapeHTML(value) { return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[c]); }
 
 </script>
 
